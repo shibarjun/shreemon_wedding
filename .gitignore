@@ -1,0 +1,9 @@
+*.png
+*.npy
+*.bak
+*.jpg
+*.jpeg
+*csv
+*.ini
+*.txt
+*.json

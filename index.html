@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon &amp; Shreetama · Hochzeit</title>
+  <meta name="description" content="Wir heiraten! Alle Infos zur deutschen und indischen Hochzeit von Simon und Shreetama.">
+  <meta name="theme-color" content="#F6F1E8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232E4336'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%23F6F1E8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Simon und Shreetama – zum Seitenanfang">
+        <span class="brand-mark">S<span class="brand-amp">&amp;</span>S</span>
+        <span class="brand-names">Simon &amp; Shreetama</span>
+      </a>
+      <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Sprache wählen">
+        <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">DE</button>
+        <span class="lang-divider" aria-hidden="true"></span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Wir heiraten</p>
+        <h1 class="hero-names" id="hero-title">
+          <span>Simon</span>
+          <span class="hero-amp-line"><em>&amp;</em> Shreetama</span>
+        </h1>
+        <p class="hero-lead" data-i18n="hero.lead"></p>
+        <dl class="hero-meta">
+          <div>
+            <dt data-i18n="hero.dateLabel">Save the Date</dt>
+            <dd data-i18n="hero.date">6. Juni</dd>
+          </div>
+          <div>
+            <dt data-i18n="hero.placeLabel">Wo</dt>
+            <dd data-i18n="hero.place">Pfronten &amp; Hohenschwangau</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="arch-wrap">
+          <div class="arch-frame">
+            <img src="assets/hero-german.jpg" alt="" data-i18n-alt="hero.imageAlt" width="880" height="1184" fetchpriority="high">
+          </div>
+        </div>
+        <div class="date-stamp" aria-hidden="true">
+          <span class="stamp-date">06<span>·</span>06</span>
+          <span class="stamp-label" data-i18n="hero.stamp">Juni · Allgäu</span>
+        </div>
+        <figcaption data-i18n="hero.imageCaption">Hohenschwangau · Allgäu</figcaption>
+      </figure>
+    </section>
+
+    <section class="wedding-switch-section" id="wedding" aria-labelledby="wedding-switch-title">
+      <div class="switch-heading">
+        <p class="section-kicker" data-i18n="switch.kicker">Zwei Hochzeiten</p>
+      </div>
+      <div class="wedding-switch" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
+        <button type="button" class="wedding-card is-active" role="tab" id="wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
+          <span class="wedding-card-index" aria-hidden="true">01</span>
+          <span class="wedding-card-body">
+            <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
+            <span class="wedding-card-sub" data-i18n="switch.germanSub">6. Juni · Pfronten &amp; Hohenschwangau</span>
+          </span>
+          <span class="wedding-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <button type="button" class="wedding-card" role="tab" id="wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
+          <span class="wedding-card-index" aria-hidden="true">02</span>
+          <span class="wedding-card-body">
+            <span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span>
+            <span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span>
+          </span>
+          <span class="badge-soon" data-i18n="common.soon">Bald verfügbar</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="content-shell" id="content" aria-live="off">
+      <div class="wedding-panel german-panel" id="germanPanel" role="tabpanel" aria-labelledby="wedding-tab-german">
+        <div class="tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Bereiche der deutschen Hochzeit">
+          <button type="button" class="tab-btn is-active" role="tab" id="tab-plan" aria-selected="true" aria-controls="germanContent" tabindex="0" data-tab="plan" data-i18n="tabs.plan">Plan</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-stays" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="stays" data-i18n="tabs.stays">Unterkünfte</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-gifts" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="gifts" data-i18n="tabs.gifts">Geschenke</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-rsvp" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="rsvp" data-i18n="tabs.rsvp">Rückmeldung</button>
+        </div>
+        <div class="tab-content" id="germanContent" role="tabpanel" aria-labelledby="tab-plan"></div>
+      </div>
+
+      <div class="wedding-panel indian-panel" id="indianPanel" role="tabpanel" aria-labelledby="wedding-tab-indian" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <p class="footer-headline" data-i18n="footer.headline">Wir freuen uns auf euch.</p>
+        <div class="footer-contact">
+          <p class="footer-label" data-i18n="footer.contactLabel">Kontaktdaten</p>
+          <p data-i18n="footer.contact">Bei jeglichen Fragen, Anmerkungen oder sonstigen Anliegen könnt ihr euch natürlich jederzeit an uns wenden, am besten per WhatsApp:<br><br>Simon Kleinpaß, +49 162 7485432 (auch Signal)<br>Shreetama Mandal, +49 160 97523204<br>Sabine Kleinpaß (Simons Mama), +49 178 2763475</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-names">Simon &amp; Shreetama</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span data-i18n="footer.note">Mit Liebe vorbereitet</span>
+        <a class="footer-top" href="#top">
+          <span data-i18n="footer.top">Nach oben</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

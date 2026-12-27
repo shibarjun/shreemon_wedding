@@ -1,0 +1,1100 @@
+/* =========================================================
+   Simon & Shreetama — wedding website
+   Language switching (DE/EN), wedding switch, tabs and
+   expandable plan details. No dependencies.
+   ========================================================= */
+
+const LINKS = {
+  churchRoute:
+    "https://www.google.com/maps/search/?api=1&query=Auferstehungskirche+Pfronten+Rudolf-Wetzer-Stra%C3%9Fe+7+87459+Pfronten",
+  ameron:
+    "https://www.google.com/maps/search/?api=1&query=AMERON+Neuschwanstein+Alpsee+Resort+%26+Spa+Hohenschwangau",
+  hotelMueller: "https://maps.app.goo.gl/CuyCaUGrnRAGVauP7",
+  alpenstuben: "https://maps.app.goo.gl/t2Z1gzpJwSgxDZij9",
+  hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
+};
+
+const ICONS = {
+  chevron:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  external:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>',
+  tip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.6-3.7-5.8-3.6-5.8-1.2C6.2 8.6 9.3 8 12 8Zm0 0c1.6-3.7 5.8-3.6 5.8-1.2C17.8 8.6 14.7 8 12 8Z"/></svg>',
+};
+
+const I18N = {
+  /* =======================================================
+     DEUTSCH
+     ======================================================= */
+  de: {
+    meta: {
+      title: "Simon & Shreetama · Hochzeit",
+      description:
+        "Wir heiraten! Alle Infos zur deutschen und indischen Hochzeit von Simon und Shreetama.",
+    },
+    brandAria: "Simon und Shreetama – zum Seitenanfang",
+    langAria: "Sprache wählen",
+    common: {
+      soon: "Bald verfügbar",
+      newTab: "(öffnet in einem neuen Tab)",
+    },
+    hero: {
+      eyebrow: "Wir heiraten",
+      lead: "Zwei Hochzeiten, zwei Kulturen und Menschen, die wir lieben. Wir freuen uns riesig, diesen Weg mit euch zu feiern.",
+      dateLabel: "Save the Date",
+      date: "6. Juni",
+      placeLabel: "Wo",
+      place: "Pfronten & Hohenschwangau",
+      cta: "Zum Ablauf",
+      cta2: "Mehr entdecken",
+      imageAlt: "Stiller Alpsee mit Schloss Hohenschwangau im Morgenlicht",
+      imageCaption: "Hohenschwangau · Allgäu",
+      stamp: "Juni · Allgäu",
+    },
+    switch: {
+      kicker: "Zwei Hochzeiten",
+      label: "Welche Feier möchtet ihr entdecken?",
+      aria: "Hochzeit auswählen",
+      german: "Deutsche Hochzeit",
+      germanSub: "6. Juni · Pfronten & Hohenschwangau",
+      indian: "Indische Hochzeit",
+      indianSub: "27. Februar 2028 · Kalkutta",
+    },
+    tabs: {
+      aria: "Bereiche der deutschen Hochzeit",
+      plan: "Plan",
+      stays: "Booking",
+      gifts: "Wunschliste",
+      rsvp: "Formular",
+    },
+    plan: {
+      kicker: "6. Juni · Pfronten & Hohenschwangau",
+      title: "Unser Tag mit euch",
+      intro:
+        "Vom ersten Treffen an der Auferstehungskirche bis zum Abendessen im Hotel: Hier findet ihr alle Stationen unseres Hochzeitstags. Tippt auf einen Punkt, um mehr zu erfahren.",
+      items: [
+        {
+          id: "meet",
+          time: "11:00",
+          title: "Treffpunkt",
+          subtitle: "Auferstehungskirche Pfronten",
+          body: `
+            <p>Wir treffen uns ab <strong>11 Uhr</strong> an der Auferstehungskirche in Pfronten.</p>
+            <div class="address-card">
+              <span class="card-label">Adresse</span>
+              <span>Auferstehungskirche</span>
+              <span>Rudolf-Wetzer-Straße 7</span>
+              <span>87459 Pfronten</span>
+            </div>
+            <ul class="fact-list">
+              <li>Für euch gibt es Getränke und einen kleinen Snack.</li>
+              <li>Toiletten sind vor Ort verfügbar.</li>
+              <li>Parken könnt ihr an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.</li>
+            </ul>`,
+        },
+        {
+          id: "ceremony",
+          time: "12:00",
+          title: "Trauung",
+          subtitle: "Katholische Leonhardskirche",
+          body: `
+            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der katholischen Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>`,
+        },
+        {
+          id: "transfer",
+          time: "Im Anschluss",
+          title: "Weiterfahrt zum Ameron",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>Nach der Trauung fahren wir gemeinsam zum <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, wo wir den restlichen Tag mit euch verbringen.</p>
+            <div class="note">
+              ${ICONS.pin}
+              <div><strong>Parken am Ameron</strong>Die Parkgebühren am Ameron geben wir noch rechtzeitig bekannt.</div>
+            </div>`,
+        },
+        {
+          id: "coffee",
+          time: "14:00",
+          title: "Kaffee & Kuchen",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>Ab <strong>14 Uhr</strong> gibt es Kaffee und Kuchen im Ameron. Zeit zum Ankommen, Anstoßen und Durchatmen.</p>`,
+        },
+        {
+          id: "castles",
+          time: "16:00",
+          title: "Schlossführungen – optional",
+          subtitle: "Hohenschwangau oder Neuschwanstein",
+          body: `
+            <p>Wer möchte, kann um <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen. Die Führungen finden nach Möglichkeit statt.</p>
+            <p>Eine entspannte Alternative: ein wunderschöner Spaziergang um den Alpsee, bei dem ihr die Schlösser aus der Ferne bewundern könnt.</p>`,
+        },
+        {
+          id: "dinner",
+          time: "18:00",
+          title: "Abendessen & Programm",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>Ab <strong>18 Uhr</strong> laden wir euch im Hotel zum Abendessen und einem gemeinsamen Abendprogramm ein. Wir freuen uns auf einen langen, fröhlichen Abend mit euch!</p>`,
+        },
+      ],
+      arrival: {
+        kicker: "Anreise",
+        title: "So kommt ihr an",
+        subtitle: "Mit Flugzeug, Zug oder Auto nach Pfronten",
+        triggerHint: "Tippen für die Übersicht",
+        intro:
+          "Egal, ob ihr fliegt, mit dem Zug fahrt oder selbst mit dem Auto kommt – so findet ihr nach Pfronten:",
+        colMode: "Transportmittel",
+        colHow: "Wie?",
+        rows: [
+          {
+            mode: "Flugzeug",
+            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug (mehrere Umstiege) zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
+          },
+          {
+            mode: "Zug",
+            how: "Zum Bahnhof Pfronten-Ried fahren. Von dort sind es 15 Minuten zu Fuß.",
+          },
+          {
+            mode: "Auto",
+            how: "Zur Auferstehungskirche fahren: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            link: LINKS.churchRoute,
+            linkLabel: "Route planen",
+          },
+        ],
+        outro:
+          "Parkmöglichkeiten an der Auferstehungskirche: an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.",
+      },
+    },
+    stays: {
+      kicker: "Unterkünfte",
+      title: "Wo ihr schlafen könnt",
+      intro:
+        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung.",
+      featured: {
+        badge: "Unser Tipp",
+        name: "AMERON Neuschwanstein Alpsee Resort & Spa",
+        location: "Unser Feierort · Hohenschwangau",
+        text: "Das Hotel, in dem auch unsere Hochzeitsfeier stattfindet, bietet für unsere Hochzeitsgäste spezielle Tarife an:",
+        rates: [
+          { price: "330 €", label: "pro Zimmer & Nacht zur Einzelnutzung" },
+          { price: "360 €", label: "pro Zimmer & Nacht zur Doppelnutzung" },
+        ],
+        compare:
+          "Zum Vergleich: Der aktuell günstigste im Internet ermittelbare Preis liegt bei <s>444 €</s>.",
+        cta: "Auf Google Maps ansehen",
+        link: LINKS.ameron,
+      },
+      moreTitle: "Weitere Optionen in der Nähe",
+      moreIntro:
+        "Wenn euch das zu teuer ist: Kein Problem, wir verstehen das. Durch die Nähe zu den Königsschlössern gibt es in der Umgebung jede Menge Hotels und Ferienwohnungen, die meist ein etwas niedrigeres Preisniveau haben. Ein richtiges Schnäppchen wird im Juni aber eher nicht drin sein: Unter 120 € pro Zimmer werdet ihr kaum kommen, vermutlich eher 150 € und mehr.",
+      options: [
+        {
+          name: "Hotel Müller",
+          tag: "Fußläufig",
+          text: "So lächerlich nah dran, dass ihr gar nicht merken würdet, dass es überhaupt ein anderes Hotel ist. Achtung: Vom 5. auf den 6. Juni ist dort bereits eine andere Gruppe untergebracht – die Zimmerverfügbarkeit ist stark begrenzt, falls überhaupt noch etwas frei ist.",
+          link: LINKS.hotelMueller,
+          linkLabel: "Auf Google Maps ansehen",
+        },
+        {
+          name: "Hotel & Restaurant Alpenstuben",
+          tag: "Fußläufig",
+          text: "Auch nur ein kleines Stück weiter. Ein festes Zimmerkontingent können sie uns nicht zur Verfügung stellen – bitte bucht selbst über die Website des Hotels oder über Booking.com.",
+          link: LINKS.alpenstuben,
+          linkLabel: "Auf Google Maps ansehen",
+        },
+        {
+          name: "Hotel Sonne",
+          tag: "Füssen · mit dem Auto",
+          text: "Gute Wahl, wenn ihr am Abend noch ein Stück mit dem Auto fahren könnt. Auch in anderen Teilen von Schwangau und in der übrigen Umgebung gibt es viele gute Optionen.",
+          link: LINKS.hotelSonne,
+          linkLabel: "Auf Google Maps ansehen",
+        },
+        {
+          name: "Ferienwohnungen",
+          tag: "Für längere Aufenthalte",
+          text: "Ein paar Ferienwohnungen gibt es ebenfalls in der Nähe. Für nur eine Nacht stehen sie vermutlich eher nicht zur Verfügung – aber vielleicht nutzt ihr die Gelegenheit für ein paar Tage Urlaub in der Umgebung?",
+        },
+        {
+          name: "Pfronten & Kempten",
+          tag: "Ca. 30–40 Autominuten",
+          text: "Pfronten ist Simons Heimatort (ca. 30 Autominuten entfernt), Kempten ist Shreetamas Wohnort (ca. 40 Autominuten entfernt). Wer dort günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
+        },
+      ],
+      tipLabel: "Unser Rat",
+      tip: "Bucht so früh wie möglich – vor allem in Hohenschwangau werden die Plätze sicher nicht für alle reichen. Wer am Abend nicht mehr Auto fahren möchte, ist in Hohenschwangau selbst am besten aufgehoben: Einige Hotels dort sind von unserer Feierlocation fußläufig erreichbar.",
+      support:
+        "Ihr braucht Unterstützung beim Buchen? Sagt uns gern Bescheid. Ansonsten helfen euch TripAdvisor, Booking.com, Google Maps – oder das Reisebüro eures Vertrauens – sicher weiter.",
+    },
+    gifts: {
+      kicker: "Geschenke",
+      title: "Eure Anwesenheit ist genug",
+      intro:
+        "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
+      prefsTitle: "Wenn ihr trotzdem etwas schenken möchtet",
+      simonLabel: "Für Simon",
+      simonText:
+        "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
+      shreetamaLabel: "Für Shreetama",
+      shreetamaText:
+        "Wir nehmen alle Geschenke an, die ihr <em>mit Liebe vorbereitet</em> habt!",
+      indianLabel: "Für die indische Hochzeit",
+      indianText:
+        "Wer zur indischen Hochzeit kommt, hebt sein Geschenk bitte bis dahin auf. Als Teil des dort ohnehin viel umfangreicheren Programms gibt es nämlich eine eigene, gemeinsame Geschenke-Übergabe-Zeremonie.",
+      tableTitle: "Geschenke",
+      tableSub: "Trage hier den Geschenknamen und, wer das Geschenk geben möchte, ein.",
+      headers: ["Geschenk", "Wer gibt das Geschenk?"],
+      rows: [
+        ["x", ""],
+        ["y", ""],
+        ["z", ""],
+        ["m", ""],
+        ["n", ""],
+      ],
+    },
+    rsvp: {
+      kicker: "Rückmeldung",
+      title: "Seid ihr dabei?",
+      intro:
+        "Wir würden uns riesig freuen, mit euch zu feiern. Die Rückmeldung wird hier bald möglich sein.",
+      badge: "Bald verfügbar",
+      cardTitle: "Das Formular kommt bald",
+      cardText:
+        "Wir arbeiten gerade an der Rückmeldung und geben euch Bescheid, sobald ihr eure Zu- oder Absage bequem online eintragen könnt.",
+      stepsLabel: "Bis dahin gilt",
+      steps: [
+        "Save the Date vormerken: 6. Juni in Pfronten & Hohenschwangau.",
+        "Unterkunft frühzeitig buchen – vor allem in Hohenschwangau.",
+        "Fragen? Schreibt Simon oder Shreetama einfach direkt an.",
+      ],
+    },
+    indian: {
+      kicker: "27. Februar 2028 · Kalkutta",
+      title: "Indische Hochzeit",
+      lead: "Die Planung hat gerade erst begonnen – ein paar Dinge können wir euch aber schon jetzt verraten.",
+      imageAlt:
+        "Howrah Bridge in Kalkutta im goldenen Morgenlicht mit orangefarbenen Blumengirlanden im Vordergrund",
+      imageCaption: "Kalkutta · Westbengalen",
+      facts: [
+        { label: "Datum", value: "27. Februar 2028" },
+        { label: "Ort", value: "Großraum Kalkutta" },
+        { label: "Status", value: "In Planung" },
+      ],
+      p1: "So viel können wir schon jetzt sagen: Die Hochzeit wird am <strong>27.02.2028</strong> im Großraum von Shreetamas Heimatstadt Kalkutta stattfinden.",
+      aside:
+        "Da die indische Hochzeit natürlich an einem von einem Priester – fragt uns bitte nicht, wie, vermutlich hat das was mit Astronomie zu tun – berechneten günstigen Tag zu einer günstigen Uhrzeit stattfinden muss, ist das leider kein „schön gelegener“ Samstag. Aber wer aus Europa anreist, muss sich ja ohnehin ein paar Tage Urlaub nehmen.",
+      whyTitle: "Warum ihr unbedingt kommen müsst?",
+      whyText:
+        "Weil die indische Hochzeit mit ihrer Dimension die deutsche in den Schatten stellen wird: mehr Gäste, mehr Programmpunkte, mehr Farbenfreude – einfach mehr von allem! Man muss eine indische Hochzeit einfach mal gesehen haben! Vielleicht ist das ja auch eine gute Gelegenheit, mal ein etwas weiter entferntes Urlaubsland zu erkunden, in das man sonst vielleicht nicht gereist wäre? Simon schwärmt euch auf Nachfrage gerne von Indien vor!",
+      constructionBadge: "In Vorbereitung",
+      constructionTitle: "Weitere Infos folgen",
+      constructionText:
+        "Programm, Unterkünfte und Anreise geben wir rechtzeitig bekannt. Schaut bald wieder vorbei – wir freuen uns sehr auf euch!",
+      constructionList: [
+        { label: "Datum & Ort", status: "Steht fest" },
+        { label: "Programm", status: "In Planung" },
+        { label: "Unterkünfte", status: "Folgt" },
+        { label: "Anreise", status: "Folgt" },
+      ],
+      constructionFoot: "Bis dahin: Save the Date!",
+    },
+    footer: {
+      headline: "Wir freuen uns auf euch.",
+      contactLabel: "Kontaktdaten",
+      contact:
+        "Bei jeglichen Fragen, Anmerkungen oder sonstigen Anliegen könnt ihr euch natürlich jederzeit an uns wenden, am besten per WhatsApp:\n\n" +
+        "Simon Kleinpaß, +49 162 7485432 (auch Signal)\n" +
+        "Shreetama Mandal, +49 160 97523204\n" +
+        "Sabine Kleinpaß (Simons Mama), +49 178 2763475",
+      note: "Mit Liebe vorbereitet",
+      top: "Nach oben",
+    },
+  },
+
+  /* =======================================================
+     ENGLISH
+     ======================================================= */
+  en: {
+    meta: {
+      title: "Simon & Shreetama · Wedding",
+      description:
+        "We are getting married! All the details about the German and Indian weddings of Simon and Shreetama.",
+    },
+    brandAria: "Simon and Shreetama – back to top",
+    langAria: "Choose language",
+    common: {
+      soon: "Coming soon",
+      newTab: "(opens in a new tab)",
+    },
+    hero: {
+      eyebrow: "We are getting married",
+      lead: "Two weddings, two cultures and the people we love. We could not be happier to celebrate this journey with you.",
+      dateLabel: "Save the Date",
+      date: "6 June",
+      placeLabel: "Where",
+      place: "Pfronten & Hohenschwangau",
+      cta: "See the plan",
+      cta2: "Explore more",
+      imageAlt: "Quiet Lake Alpsee with Hohenschwangau Castle in the morning light",
+      imageCaption: "Hohenschwangau · Allgäu",
+      stamp: "June · Allgäu",
+    },
+    switch: {
+      kicker: "Two weddings",
+      label: "Which celebration would you like to explore?",
+      aria: "Choose a wedding",
+      german: "German Wedding",
+      germanSub: "6 June · Pfronten & Hohenschwangau",
+      indian: "Indian Wedding",
+      indianSub: "27 February 2028 · Kolkata",
+    },
+    tabs: {
+      aria: "Sections of the German wedding",
+      plan: "Plan",
+      stays: "Bookings",
+      gifts: "Wish list",
+      rsvp: "Form",
+    },
+    plan: {
+      kicker: "6 June · Pfronten & Hohenschwangau",
+      title: "Our day with you",
+      intro:
+        "From the first get-together at the Auferstehungskirche to dinner at the hotel: here is every stop of our wedding day. Tap an item to learn more.",
+      items: [
+        {
+          id: "meet",
+          time: "11:00",
+          title: "Meet & Greet",
+          subtitle: "Auferstehungskirche Pfronten",
+          body: `
+            <p>We will meet from <strong>11:00</strong> at the Auferstehungskirche (Resurrection Church) in Pfronten.</p>
+            <div class="address-card">
+              <span class="card-label">Address</span>
+              <span>Auferstehungskirche</span>
+              <span>Rudolf-Wetzer-Straße 7</span>
+              <span>87459 Pfronten</span>
+            </div>
+            <ul class="fact-list">
+              <li>Drinks and a small snack will be available for you.</li>
+              <li>Toilets are available on site.</li>
+              <li>You can park at the church, at Leonhardsplatz or at Grundschule Pfronten.</li>
+            </ul>`,
+        },
+        {
+          id: "ceremony",
+          time: "12:00",
+          title: "Wedding Ceremony",
+          subtitle: "Catholic Leonhardskirche",
+          body: `
+            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Catholic Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>`,
+        },
+        {
+          id: "transfer",
+          time: "Afterwards",
+          title: "Drive to the AMERON",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>After the ceremony, we will all drive to the <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, where we will spend the rest of the day with you.</p>
+            <div class="note">
+              ${ICONS.pin}
+              <div><strong>Parking at the AMERON</strong>We will let you know the parking fees at the AMERON in time.</div>
+            </div>`,
+        },
+        {
+          id: "coffee",
+          time: "14:00",
+          title: "Coffee & Cake",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>From <strong>14:00</strong>, coffee and cake will be served at the AMERON. Time to arrive, raise a glass and take a breath.</p>`,
+        },
+        {
+          id: "castles",
+          time: "16:00",
+          title: "Castle tours – optional",
+          subtitle: "Hohenschwangau or Neuschwanstein",
+          body: `
+            <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at <strong>16:00</strong>. The tours will take place where possible.</p>
+            <p>A relaxed alternative: a beautiful walk around the Alpsee, with views of the castles from afar.</p>`,
+        },
+        {
+          id: "dinner",
+          time: "18:00",
+          title: "Dinner & Evening Programme",
+          subtitle: "Ameron Hotel Hohenschwangau",
+          body: `
+            <p>From <strong>18:00</strong> we invite you to dinner and an evening programme at the hotel. We are looking forward to a long, joyful evening with you!</p>`,
+        },
+      ],
+      arrival: {
+        kicker: "Getting there",
+        title: "How to get here",
+        subtitle: "By plane, train or car to Pfronten",
+        triggerHint: "Tap to see the options",
+        intro:
+          "Whether you fly, take the train or drive yourself – here is how to get to Pfronten:",
+        colMode: "Transport",
+        colHow: "How?",
+        rows: [
+          {
+            mode: "Plane",
+            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train (with several changes) to Pfronten-Ried station. From there it is a 15-minute walk.",
+          },
+          {
+            mode: "Train",
+            how: "Take the train to Pfronten-Ried station. From there it is a 15-minute walk.",
+          },
+          {
+            mode: "Car",
+            how: "Drive to the Auferstehungskirche: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            link: LINKS.churchRoute,
+            linkLabel: "Plan route",
+          },
+        ],
+        outro:
+          "Parking at the Auferstehungskirche: at the church, at Leonhardsplatz or at Grundschule Pfronten.",
+      },
+    },
+    stays: {
+      kicker: "Where to stay",
+      title: "A place to rest",
+      intro:
+        "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby.",
+      featured: {
+        badge: "Our tip",
+        name: "AMERON Neuschwanstein Alpsee Resort & Spa",
+        location: "Our venue · Hohenschwangau",
+        text: "The hotel where our wedding celebration takes place offers special rates for our wedding guests:",
+        rates: [
+          { price: "330 €", label: "per room & night, single occupancy" },
+          { price: "360 €", label: "per room & night, double occupancy" },
+        ],
+        compare:
+          "For comparison: the cheapest price currently available online is <s>444 €</s>.",
+        cta: "View on Google Maps",
+        link: LINKS.ameron,
+      },
+      moreTitle: "More options nearby",
+      moreIntro:
+        "If that is too expensive for you: no problem, we completely understand. Thanks to the nearby royal castles, there are plenty of hotels and holiday apartments in the area, most of them at somewhat lower prices. A real bargain is unlikely in June, though: you will hardly find anything under 120 € per room, more likely 150 € and more.",
+      options: [
+        {
+          name: "Hotel Müller",
+          tag: "Walking distance",
+          text: "So ridiculously close that you would not even notice it is a different hotel! Please note: from 5 to 6 June, another group is already staying there – availability is very limited, if there are any rooms left at all.",
+          link: LINKS.hotelMueller,
+          linkLabel: "View on Google Maps",
+        },
+        {
+          name: "Hotel & Restaurant Alpenstuben",
+          tag: "Walking distance",
+          text: "Only a tiny bit further away, too. They cannot offer us a fixed room allocation – please book directly through the hotel's website or Booking.com.",
+          link: LINKS.alpenstuben,
+          linkLabel: "View on Google Maps",
+        },
+        {
+          name: "Hotel Sonne",
+          tag: "Füssen · by car",
+          text: "A good choice if you are happy to drive a little in the evening. There are also many good options in other parts of Schwangau and the surrounding area.",
+          link: LINKS.hotelSonne,
+          linkLabel: "View on Google Maps",
+        },
+        {
+          name: "Holiday apartments",
+          tag: "For longer stays",
+          text: "There are a few holiday apartments nearby as well. They are usually not available for just one night – but perhaps you would like to use the opportunity for a few days' holiday in the area?",
+        },
+        {
+          name: "Pfronten & Kempten",
+          tag: "About 30–40 minutes by car",
+          text: "Pfronten is Simon's hometown (about 30 minutes by car), and Kempten is where Shreetama lives (about 40 minutes by car). If you find a cheap place there and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
+        },
+      ],
+      tipLabel: "Our advice",
+      tip: "Book as early as possible – especially in Hohenschwangau, there will certainly not be enough rooms for everyone. If you do not want to drive in the evening, Hohenschwangau itself is the best place to stay: several hotels there are within walking distance of our venue.",
+      support:
+        "Do you need help with booking? Just let us know. Otherwise, TripAdvisor, Booking.com, Google Maps – or your favourite travel agency – will be happy to help.",
+    },
+    gifts: {
+      kicker: "Gifts",
+      title: "Your presence is enough",
+      intro:
+        "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
+      prefsTitle: "If you would still like to give a gift",
+      simonLabel: "For Simon",
+      simonText:
+        "Even if this may not match Indian tradition: I do not need any kitchen appliances – I already have everything I need, and at my next work-related move the plugs will not fit anyway. I do not need any more clothes either; my three wardrobes are full already. I would much rather receive <em>an experience, a trip or something handmade</em>. And most importantly, I love the surprise – so feel free to be creative!",
+      shreetamaLabel: "For Shreetama",
+      shreetamaText:
+        "We happily accept any gift you have <em>prepared with love</em>!",
+      indianLabel: "For the Indian wedding",
+      indianText:
+        "If you are coming to the Indian wedding, please keep your gift until then. As part of the programme there – which is much bigger anyway – there is a joint gift-giving ceremony.",
+      tableTitle: "Gifts",
+      tableSub: "Enter the gift name and who will give it.",
+      headers: ["Gift", "Who will give the gift?"],
+      rows: [
+        ["x", ""],
+        ["y", ""],
+        ["z", ""],
+        ["m", ""],
+        ["n", ""],
+      ],
+    },
+    rsvp: {
+      kicker: "RSVP",
+      title: "Will you be there?",
+      intro:
+        "We would love to celebrate with you. You will soon be able to let us know right here.",
+      badge: "Coming soon",
+      cardTitle: "The form is coming soon",
+      cardText:
+        "We are working on the RSVP right now and will let you know as soon as you can easily confirm or decline online.",
+      stepsLabel: "In the meantime",
+      steps: [
+        "Save the date: 6 June in Pfronten & Hohenschwangau.",
+        "Book your accommodation early – especially in Hohenschwangau.",
+        "Questions? Just write to Simon or Shreetama directly.",
+      ],
+    },
+    indian: {
+      kicker: "27 February 2028 · Kolkata",
+      title: "Indian Wedding",
+      lead: "Planning has only just begun – but there are a few things we can already tell you.",
+      imageAlt:
+        "Howrah Bridge in Kolkata in golden morning light with orange flower garlands in the foreground",
+      imageCaption: "Kolkata · West Bengal",
+      facts: [
+        { label: "Date", value: "27 February 2028" },
+        { label: "Place", value: "Greater Kolkata" },
+        { label: "Status", value: "In planning" },
+      ],
+      p1: "This much we can already tell you: the wedding will take place on <strong>27 February 2028</strong> in the greater area of Shreetama's hometown Kolkata.",
+      aside:
+        "Of course, an Indian wedding has to take place on an auspicious day at an auspicious time calculated by a priest – please do not ask us how, probably something to do with astronomy – so unfortunately it is not a “convenient” Saturday. But if you are travelling from Europe, you will need to take a few days off anyway.",
+      whyTitle: "Why you absolutely have to come?",
+      whyText:
+        "Because the Indian wedding will outshine the German one in every way: more guests, more events, more colours – simply more of everything! You just have to see an Indian wedding once! Maybe it is also a good opportunity to explore a more distant holiday destination that you might otherwise never have visited? Simon will happily rave about India to you on request!",
+      constructionBadge: "In preparation",
+      constructionTitle: "More details to follow",
+      constructionText:
+        "We will announce the programme, accommodation and travel details in time. Check back soon – we are very much looking forward to seeing you!",
+      constructionList: [
+        { label: "Date & place", status: "Confirmed" },
+        { label: "Programme", status: "In planning" },
+        { label: "Accommodation", status: "To follow" },
+        { label: "Travel", status: "To follow" },
+      ],
+      constructionFoot: "Until then: save the date!",
+    },
+    footer: {
+      headline: "We look forward to seeing you.",
+      contactLabel: "Contact details",
+      contact:
+        "For any questions, comments or other enquiries, please feel free to reach out to us at any time, preferably via WhatsApp:\n\n" +
+        "Simon Kleinpaß, +49 162 7485432 (also Signal)\n" +
+        "Shreetama Mandal, +49 160 97523204\n" +
+        "Sabine Kleinpaß (Simon's mum), +49 178 2763475",
+      note: "Made with love",
+      top: "Back to top",
+    },
+  },
+};
+
+/* ---------- State ---------- */
+
+const state = {
+  lang: "de",
+  wedding: "german",
+  tab: "plan",
+  open: new Set(["meet"]),
+};
+
+const root = document.documentElement;
+const germanPanel = document.getElementById("germanPanel");
+const indianPanel = document.getElementById("indianPanel");
+const germanContent = document.getElementById("germanContent");
+const metaDescription = document.querySelector('meta[name="description"]');
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- Helpers ---------- */
+
+function lookup(dict, path) {
+  return path.split(".").reduce((value, key) => (value == null ? undefined : value[key]), dict);
+}
+
+function externalAttrs() {
+  return 'target="_blank" rel="noopener noreferrer"';
+}
+
+function newTabLabel(d) {
+  return `<span class="sr-only"> ${d.common.newTab}</span>`;
+}
+
+function accordionTrigger({ id, title, subtitle, open, extraClass }) {
+  return `
+    <button type="button" class="accordion-trigger${extraClass ? " " + extraClass : ""}" id="trigger-${id}" data-accordion="${id}" aria-expanded="${open}" aria-controls="panel-${id}">
+      <span class="trigger-text">
+        <span class="${extraClass === "trigger-card" ? "accordion-title" : "plan-title"}">${title}</span>
+        <span class="${extraClass === "trigger-card" ? "accordion-sub" : "plan-sub"}">${subtitle}</span>
+      </span>
+      <span class="trigger-icon">${ICONS.chevron}</span>
+    </button>`;
+}
+
+function accordionPanel(id, open, body) {
+  return `
+    <div class="accordion-panel" id="panel-${id}" role="region" aria-labelledby="trigger-${id}"${open ? "" : " inert"}>
+      <div class="accordion-inner">
+        <div class="accordion-body">${body}</div>
+      </div>
+    </div>`;
+}
+
+function sectionHead(kicker, title, lead) {
+  return `
+    <header class="section-head">
+      <span class="section-kicker">${kicker}</span>
+      <h2>${title}</h2>
+      <p class="lead">${lead}</p>
+    </header>`;
+}
+
+/* ---------- Tab renderers ---------- */
+
+function renderPlan(d) {
+  const p = d.plan;
+
+  const items = p.items
+    .map((item) => {
+      const open = state.open.has(item.id);
+      return `
+        <article class="plan-item${open ? " is-open" : ""}">
+          <div class="plan-time${item.time.length > 6 ? " is-long" : ""}">${item.time}</div>
+          <div class="plan-marker" aria-hidden="true"><span class="plan-dot"></span></div>
+          <div class="plan-card">
+            ${accordionTrigger({ id: item.id, title: item.title, subtitle: item.subtitle, open })}
+            ${accordionPanel(item.id, open, item.body)}
+          </div>
+        </article>`;
+    })
+    .join("");
+
+  const arrivalOpen = state.open.has("arrival");
+  const rows = p.arrival.rows
+    .map((row) => {
+      const link = row.link
+        ? `<a class="inline-link cell-link" href="${row.link}" ${externalAttrs()}>${row.linkLabel}${ICONS.external}${newTabLabel(d)}</a>`
+        : "";
+      return `
+        <tr>
+          <td data-label="${p.arrival.colMode}"><span class="mode">${row.mode}</span></td>
+          <td data-label="${p.arrival.colHow}">${row.how}${link}</td>
+        </tr>`;
+    })
+    .join("");
+
+  const arrivalBody = `
+    <p>${p.arrival.intro}</p>
+    <table class="travel-table">
+      <thead>
+        <tr><th scope="col">${p.arrival.colMode}</th><th scope="col">${p.arrival.colHow}</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="arrival-outro">${p.arrival.outro}</p>`;
+
+  return `
+    <div class="tab-panel">
+      ${sectionHead(p.kicker, p.title, p.intro)}
+      <div class="timeline">${items}</div>
+      <div class="arrival-block">
+        <div class="arrival-head">
+          <span class="section-kicker">${p.arrival.kicker}</span>
+          <h3>${p.arrival.title}</h3>
+        </div>
+        <div class="accordion-card${arrivalOpen ? " is-open" : ""}">
+          ${accordionTrigger({ id: "arrival", title: p.arrival.subtitle, subtitle: p.arrival.triggerHint, open: arrivalOpen, extraClass: "trigger-card" })}
+          ${accordionPanel("arrival", arrivalOpen, arrivalBody)}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderStays(d) {
+  const s = d.stays;
+  const f = s.featured;
+
+  const rates = f.rates
+    .map(
+      (rate) => `
+        <div class="rate-row">
+          <span class="rate-price">${rate.price}</span>
+          <span class="rate-label">${rate.label}</span>
+        </div>`
+    )
+    .join("");
+
+  const options = s.options
+    .map((option) => {
+      const link = option.link
+        ? `<a class="inline-link" href="${option.link}" ${externalAttrs()}>${option.linkLabel}${ICONS.external}${newTabLabel(d)}</a>`
+        : "";
+      return `
+        <article class="stay-card">
+          <div class="stay-card-top"><span class="stay-tag">${option.tag}</span></div>
+          <h4 class="stay-name">${option.name}</h4>
+          <p class="stay-text">${option.text}</p>
+          ${link}
+        </article>`;
+    })
+    .join("");
+
+  return `
+    <div class="tab-panel">
+      ${sectionHead(s.kicker, s.title, s.intro)}
+
+      <section class="featured-stay" aria-label="${f.name}">
+        <div class="featured-copy">
+          <span class="badge-soon">${f.badge}</span>
+          <h3>${f.name}</h3>
+          <p class="featured-location">${f.location}</p>
+          <p>${f.text}</p>
+          <a class="btn btn-light" href="${f.link}" ${externalAttrs()}>${f.cta}${ICONS.external}${newTabLabel(d)}</a>
+        </div>
+        <div class="featured-rates">
+          ${rates}
+          <p class="rate-compare">${f.compare}</p>
+        </div>
+      </section>
+
+      <section class="stay-more">
+        <div class="stay-more-head">
+          <h3>${s.moreTitle}</h3>
+          <p>${s.moreIntro}</p>
+        </div>
+        <div class="stay-grid">${options}</div>
+        <div class="tip-card">
+          <span class="tip-icon">${ICONS.tip}</span>
+          <div>
+            <p class="card-label">${s.tipLabel}</p>
+            <p>${s.tip}</p>
+          </div>
+        </div>
+        <p class="support-line">${s.support}</p>
+      </section>
+    </div>`;
+}
+
+function renderGifts(d) {
+  const g = d.gifts;
+
+  const rows = g.rows
+        .map(
+          (row) =>
+            `<tr><td contenteditable="true" role="textbox" aria-label="${g.headers[0]}">${row[0]}</td><td contenteditable="true" role="textbox" aria-label="${g.headers[1]}">${row[1]}</td></tr>`
+        )
+        .join("");
+
+  return `
+    <div class="tab-panel">
+      ${sectionHead(g.kicker, g.title, g.intro)}
+
+      <section class="gift-table-section">
+        <h3 class="gift-prefs-title">${g.tableTitle}</h3>
+        <p class="gift-table-sub">${g.tableSub}</p>
+        <table class="travel-table gift-table">
+          <thead>
+            <tr>${g.headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>
+    </div>`;
+}
+
+function renderRsvp(d) {
+  const r = d.rsvp;
+
+  const steps = r.steps.map((step) => `<li>${step}</li>`).join("");
+
+  return `
+    <div class="tab-panel">
+      ${sectionHead(r.kicker, r.title, r.intro)}
+
+      <div class="rsvp-card">
+        <div class="rsvp-copy">
+          <span class="badge-soon">${r.badge}</span>
+          <h3>${r.cardTitle}</h3>
+          <p>${r.cardText}</p>
+        </div>
+        <div class="rsvp-steps">
+          <p class="card-label">${r.stepsLabel}</p>
+          <ol>${steps}</ol>
+        </div>
+      </div>
+    </div>`;
+}
+
+const TAB_RENDERERS = {
+  plan: renderPlan,
+  stays: renderStays,
+  gifts: renderGifts,
+  rsvp: renderRsvp,
+};
+
+/* ---------- Indian panel ---------- */
+
+function renderIndian() {
+  const d = I18N[state.lang];
+  const i = d.indian;
+
+  const facts = i.facts
+    .map((fact) => `<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`)
+    .join("");
+
+  const constructionList = i.constructionList
+    .map(
+      (item) =>
+        `<li><span>${item.label}</span><em>${item.status}</em></li>`
+    )
+    .join("");
+
+  indianPanel.innerHTML = `
+    <div class="indian-top">
+      <div class="indian-copy">
+        <span class="section-kicker">${i.kicker}</span>
+        <h2>${i.title}</h2>
+        <p class="indian-lead">${i.lead}</p>
+        <dl class="indian-facts">${facts}</dl>
+      </div>
+    </div>
+    <div class="indian-body">
+      <div class="indian-prose">
+        <p>${i.p1}</p>
+        <p class="indian-aside">${i.aside}</p>
+        <div class="indian-why">
+          <h3>${i.whyTitle}</h3>
+          <p>${i.whyText}</p>
+        </div>
+      </div>
+      <aside class="construction-card" aria-label="${i.constructionBadge}">
+        <span class="construction-badge">${i.constructionBadge}</span>
+        <h3>${i.constructionTitle}</h3>
+        <p>${i.constructionText}</p>
+        <ul class="construction-list">${constructionList}</ul>
+        <p class="construction-foot">${i.constructionFoot}</p>
+      </aside>
+    </div>`;
+}
+
+/* ---------- UI state ---------- */
+
+function applyStatic() {
+  const d = I18N[state.lang];
+
+  root.lang = state.lang;
+  document.title = d.meta.title;
+  if (metaDescription) metaDescription.setAttribute("content", d.meta.description);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const value = lookup(d, el.dataset.i18n);
+    if (typeof value === "string") {
+      if (el.dataset.i18n === "footer.contact") el.innerHTML = value.split("\n\n").map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+      else el.textContent = value;
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const value = lookup(d, el.dataset.i18nAlt);
+    if (typeof value === "string") el.setAttribute("alt", value);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const value = lookup(d, el.dataset.i18nAria);
+    if (typeof value === "string") el.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const active = btn.dataset.lang === state.lang;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function updateWeddingUI() {
+  document.querySelectorAll(".wedding-card[data-wedding]").forEach((btn) => {
+    const active = btn.dataset.wedding === state.wedding;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+    btn.tabIndex = active ? 0 : -1;
+  });
+
+  germanPanel.hidden = state.wedding !== "german";
+  indianPanel.hidden = state.wedding !== "indian";
+  document.body.dataset.activeWedding = state.wedding;
+  const heroImg = document.querySelector(".hero-visual img");
+  if (heroImg) heroImg.src = state.wedding === "indian" ? "assets/hero-indian.jpg" : "assets/hero-german.jpg";
+  const dateEl = document.querySelector(".hero-meta dd[data-i18n='hero.date']");
+  const placeEl = document.querySelector(".hero-meta dd[data-i18n='hero.place']");
+  const stampDate = document.querySelector(".stamp-date");
+  const stampLabel = document.querySelector(".stamp-label[data-i18n='hero.stamp']");
+  const figCaption = document.querySelector("figcaption[data-i18n='hero.imageCaption']");
+  if (state.wedding === "indian") {
+    if (dateEl) dateEl.textContent = "27. Februar 2028";
+    if (placeEl) placeEl.textContent = "Kalkutta";
+    if (stampDate) stampDate.innerHTML = "27<span>·</span>02";
+    if (stampLabel) stampLabel.textContent = "Februar · Kalkutta";
+    if (figCaption) figCaption.textContent = "Kalkutta · Indien";
+  } else {
+    if (dateEl) dateEl.textContent = "6. Juni";
+    if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
+    if (stampDate) stampDate.innerHTML = "06<span>·</span>06";
+    if (stampLabel) stampLabel.textContent = "Juni · Allgäu";
+    if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
+  }
+}
+
+function updateTabsUI() {
+  document.querySelectorAll("[data-tab]").forEach((btn) => {
+    const active = btn.dataset.tab === state.tab;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+    btn.tabIndex = active ? 0 : -1;
+  });
+}
+
+function renderGerman() {
+  const d = I18N[state.lang];
+  const renderer = TAB_RENDERERS[state.tab] || renderPlan;
+  germanContent.innerHTML = renderer(d);
+  germanContent.setAttribute("aria-labelledby", `tab-${state.tab}`);
+}
+
+function renderAll() {
+  applyStatic();
+  updateWeddingUI();
+  updateTabsUI();
+  renderGerman();
+  renderIndian();
+}
+
+/* ---------- Interactions ---------- */
+
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const langBtn = target.closest("[data-lang]");
+  if (langBtn) {
+    const nextLang = langBtn.dataset.lang;
+    if (nextLang && nextLang !== state.lang) {
+      state.lang = nextLang;
+      renderAll();
+    }
+    return;
+  }
+
+  const weddingBtn = target.closest(".wedding-card[data-wedding]");
+  if (weddingBtn) {
+    const nextWedding = weddingBtn.dataset.wedding;
+    if (nextWedding && nextWedding !== state.wedding) {
+      state.wedding = nextWedding;
+      updateWeddingUI();
+    }
+    return;
+  }
+
+  const tabBtn = target.closest("[data-tab]");
+  if (tabBtn) {
+    const nextTab = tabBtn.dataset.tab;
+    if (nextTab && nextTab !== state.tab) {
+      state.tab = nextTab;
+      updateTabsUI();
+      renderGerman();
+    }
+    return;
+  }
+
+  const accBtn = target.closest("[data-accordion]");
+  if (accBtn) {
+    const id = accBtn.dataset.accordion;
+    if (!id) return;
+    if (state.open.has(id)) state.open.delete(id);
+    else state.open.add(id);
+    renderGerman();
+
+    const nextBtn = document.querySelector(`[data-accordion="${id}"]`);
+    if (nextBtn) nextBtn.focus({ preventScroll: true });
+    return;
+  }
+
+  const scrollBtn = target.closest("[data-scroll]");
+  if (scrollBtn) {
+    const destination = scrollBtn.dataset.scroll;
+    if (destination === "content") {
+      state.wedding = "german";
+      state.tab = "plan";
+      updateWeddingUI();
+      updateTabsUI();
+      renderGerman();
+    }
+    scrollToSection(destination);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const moveInGroup = (selector) => {
+    const current = target.closest(selector);
+    if (!current) return false;
+    const buttons = Array.from(document.querySelectorAll(selector));
+    const index = buttons.indexOf(current);
+    if (index === -1) return false;
+
+    let nextIndex = index;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % buttons.length;
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + buttons.length) % buttons.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = buttons.length - 1;
+
+    event.preventDefault();
+    const next = buttons[nextIndex];
+    next.focus();
+    next.click();
+    return true;
+  };
+
+  if (moveInGroup(".wedding-card[data-wedding]")) return;
+  moveInGroup("[data-tab]");
+});
+
+const header = document.querySelector(".site-header");
+function onScroll() {
+  if (!header) return;
+  header.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- Start ---------- */
+
+onScroll();
+renderAll();
