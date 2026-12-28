@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="deco-layer" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Simon und Shreetama – zum Seitenanfang">
@@ -28,7 +29,8 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero section-deco" aria-labelledby="hero-title">
+      <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="hero.eyebrow">Wir heiraten</p>
         <h1 class="hero-names" id="hero-title">
@@ -39,7 +41,7 @@
         <dl class="hero-meta">
           <div>
             <dt data-i18n="hero.dateLabel">Save the Date</dt>
-            <dd data-i18n="hero.date">6. Juni</dd>
+            <dd data-i18n="hero.date">5. Juni 2027</dd>
           </div>
           <div>
             <dt data-i18n="hero.placeLabel">Wo</dt>
@@ -55,14 +57,14 @@
           </div>
         </div>
         <div class="date-stamp" aria-hidden="true">
-          <span class="stamp-date">06<span>·</span>06</span>
+          <span class="stamp-date">05<span>·</span>06</span>
           <span class="stamp-label" data-i18n="hero.stamp">Juni · Allgäu</span>
         </div>
         <figcaption data-i18n="hero.imageCaption">Hohenschwangau · Allgäu</figcaption>
       </figure>
     </section>
 
-    <section class="wedding-switch-section" id="wedding" aria-labelledby="wedding-switch-title">
+    <section class="wedding-switch-section section-deco" id="wedding" aria-labelledby="wedding-switch-title">
       <div class="switch-heading">
         <p class="section-kicker" data-i18n="switch.kicker">Zwei Hochzeiten</p>
       </div>
@@ -71,7 +73,7 @@
           <span class="wedding-card-index" aria-hidden="true">01</span>
           <span class="wedding-card-body">
             <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
-            <span class="wedding-card-sub" data-i18n="switch.germanSub">6. Juni · Pfronten &amp; Hohenschwangau</span>
+            <span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span>
           </span>
           <span class="wedding-card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -88,7 +90,7 @@
       </div>
     </section>
 
-    <section class="content-shell" id="content" aria-live="off">
+    <section class="content-shell section-deco" id="content" aria-live="off">
       <div class="wedding-panel german-panel" id="germanPanel" role="tabpanel" aria-labelledby="wedding-tab-german">
         <div class="tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Bereiche der deutschen Hochzeit">
           <button type="button" class="tab-btn is-active" role="tab" id="tab-plan" aria-selected="true" aria-controls="germanContent" tabindex="0" data-tab="plan" data-i18n="tabs.plan">Plan</button>
@@ -103,7 +105,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer section-deco">
     <div class="footer-inner">
       <div class="footer-main">
         <p class="footer-headline" data-i18n="footer.headline">Wir freuen uns auf euch.</p>
@@ -125,5 +127,6 @@
   </footer>
 
   <script src="script.js"></script>
+<script src="https://tally.so/widgets/embed.js" async></script>
 </body>
 </html>

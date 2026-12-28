@@ -14,6 +14,19 @@ const LINKS = {
   hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
 };
 
+const TALLY_FORM_URL = "https://tally.so/r/NqpZV0";
+
+const tallyEmbed = () => {
+  if (!TALLY_FORM_URL || TALLY_FORM_URL.includes("REPLACE_WITH")) {
+    return `<div class="tally-placeholder"><strong>RSVP-Formular folgt.</strong> Die Tally-Umleitung wird bald eingebunden.</div>`;
+  }
+  return `<iframe class="tally-frame" src="${TALLY_FORM_URL}" title="RSVP-Formular" loading="lazy" allowfullscreen></iframe>
+    <p class="tally-hint">Das Formular wird direkt hier ausgefüllt. Alternativ kannst du es <a href="${TALLY_FORM_URL}" target="_blank" rel="noopener">in einem neuen Tab</a> öffnen.</p>`;
+};
+
+const mapEmbed = (query) =>
+  `<iframe class="map-frame" title="Google Karte" src="https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+
 const ICONS = {
   chevron:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -45,7 +58,7 @@ const I18N = {
       eyebrow: "Wir heiraten",
       lead: "Zwei Hochzeiten, zwei Kulturen und Menschen, die wir lieben. Wir freuen uns riesig, diesen Weg mit euch zu feiern.",
       dateLabel: "Save the Date",
-      date: "6. Juni",
+      date: "5. Juni 2027",
       placeLabel: "Wo",
       place: "Pfronten & Hohenschwangau",
       cta: "Zum Ablauf",
@@ -59,7 +72,7 @@ const I18N = {
       label: "Welche Feier möchtet ihr entdecken?",
       aria: "Hochzeit auswählen",
       german: "Deutsche Hochzeit",
-      germanSub: "6. Juni · Pfronten & Hohenschwangau",
+      germanSub: "5. Juni 2027 · Pfronten & Hohenschwangau",
       indian: "Indische Hochzeit",
       indianSub: "27. Februar 2028 · Kalkutta",
     },
@@ -71,7 +84,7 @@ const I18N = {
       rsvp: "Formular",
     },
     plan: {
-      kicker: "6. Juni · Pfronten & Hohenschwangau",
+      kicker: "5. Juni 2027 · Pfronten & Hohenschwangau",
       title: "Unser Tag mit euch",
       intro:
         "Vom ersten Treffen an der Auferstehungskirche bis zum Abendessen im Hotel: Hier findet ihr alle Stationen unseres Hochzeitstags. Tippt auf einen Punkt, um mehr zu erfahren.",
@@ -93,7 +106,9 @@ const I18N = {
               <li>Für euch gibt es Getränke und einen kleinen Snack.</li>
               <li>Toiletten sind vor Ort verfügbar.</li>
               <li>Parken könnt ihr an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.</li>
-            </ul>`,
+            </ul>
+            ${mapEmbed("Auferstehungskirche Pfronten Rudolf-Wetzer-Straße 7")}
+          <div class="map-caption">Auferstehungskirche · Pfronten</div>`,
         },
         {
           id: "ceremony",
@@ -101,7 +116,9 @@ const I18N = {
           title: "Trauung",
           subtitle: "Katholische Leonhardskirche",
           body: `
-            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der katholischen Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>`,
+            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der katholischen Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>
+            ${mapEmbed("Katholische Leonhardskirche Pfronten")}
+          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -113,7 +130,9 @@ const I18N = {
             <div class="note">
               ${ICONS.pin}
               <div><strong>Parken am Ameron</strong>Die Parkgebühren am Ameron geben wir noch rechtzeitig bekannt.</div>
-            </div>`,
+            </div>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
+          <div class="map-caption">AMERON · Hohenschwangau</div>`,
         },
         {
           id: "coffee",
@@ -121,7 +140,8 @@ const I18N = {
           title: "Kaffee & Kuchen",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>Ab <strong>14 Uhr</strong> gibt es Kaffee und Kuchen im Ameron. Zeit zum Ankommen, Anstoßen und Durchatmen.</p>`,
+            <p>Ab <strong>14 Uhr</strong> gibt es Kaffee und Kuchen im Ameron. Zeit zum Ankommen, Anstoßen und Durchatmen.</p>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
         },
         {
           id: "castles",
@@ -130,7 +150,10 @@ const I18N = {
           subtitle: "Hohenschwangau oder Neuschwanstein",
           body: `
             <p>Wer möchte, kann um <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen. Die Führungen finden nach Möglichkeit statt.</p>
-            <p>Eine entspannte Alternative: ein wunderschöner Spaziergang um den Alpsee, bei dem ihr die Schlösser aus der Ferne bewundern könnt.</p>`,
+            <p>Eine entspannte Alternative: ein wunderschöner Spaziergang um den Alpsee, bei dem ihr die Schlösser aus der Ferne bewundern könnt.</p>
+            ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
+            ${mapEmbed("Neuschwanstein Schloss")}
+          <div class="map-caption">Hohenschwangau / Neuschwanstein · Alpsee</div>`,
         },
         {
           id: "dinner",
@@ -138,7 +161,8 @@ const I18N = {
           title: "Abendessen & Programm",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>Ab <strong>18 Uhr</strong> laden wir euch im Hotel zum Abendessen und einem gemeinsamen Abendprogramm ein. Wir freuen uns auf einen langen, fröhlichen Abend mit euch!</p>`,
+            <p>Ab <strong>18 Uhr</strong> laden wir euch im Hotel zum Abendessen und einem gemeinsamen Abendprogramm ein. Wir freuen uns auf einen langen, fröhlichen Abend mit euch!</p>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
         },
       ],
       arrival: {
@@ -267,10 +291,13 @@ const I18N = {
         "Wir arbeiten gerade an der Rückmeldung und geben euch Bescheid, sobald ihr eure Zu- oder Absage bequem online eintragen könnt.",
       stepsLabel: "Bis dahin gilt",
       steps: [
-        "Save the Date vormerken: 6. Juni in Pfronten & Hohenschwangau.",
+        "Save the Date vormerken: 5. Juni 2027 in Pfronten & Hohenschwangau.",
         "Unterkunft frühzeitig buchen – vor allem in Hohenschwangau.",
         "Fragen? Schreibt Simon oder Shreetama einfach direkt an.",
       ],
+      formTitle: "RSVP-Formular",
+      formIntro: "Trage hier deine Rückmeldung ein – so weiß ich rechtzeitig, ob und wie kommen kannst.",
+      formCta: "Formular öffnen",
     },
     indian: {
       kicker: "27. Februar 2028 · Kalkutta",
@@ -334,7 +361,7 @@ const I18N = {
       eyebrow: "We are getting married",
       lead: "Two weddings, two cultures and the people we love. We could not be happier to celebrate this journey with you.",
       dateLabel: "Save the Date",
-      date: "6 June",
+      date: "5 June 2027",
       placeLabel: "Where",
       place: "Pfronten & Hohenschwangau",
       cta: "See the plan",
@@ -348,7 +375,7 @@ const I18N = {
       label: "Which celebration would you like to explore?",
       aria: "Choose a wedding",
       german: "German Wedding",
-      germanSub: "6 June · Pfronten & Hohenschwangau",
+      germanSub: "5 June 2027 · Pfronten & Hohenschwangau",
       indian: "Indian Wedding",
       indianSub: "27 February 2028 · Kolkata",
     },
@@ -360,7 +387,7 @@ const I18N = {
       rsvp: "Form",
     },
     plan: {
-      kicker: "6 June · Pfronten & Hohenschwangau",
+      kicker: "5 June 2027 · Pfronten & Hohenschwangau",
       title: "Our day with you",
       intro:
         "From the first get-together at the Auferstehungskirche to dinner at the hotel: here is every stop of our wedding day. Tap an item to learn more.",
@@ -382,7 +409,9 @@ const I18N = {
               <li>Drinks and a small snack will be available for you.</li>
               <li>Toilets are available on site.</li>
               <li>You can park at the church, at Leonhardsplatz or at Grundschule Pfronten.</li>
-            </ul>`,
+            </ul>
+            ${mapEmbed("Auferstehungskirche Pfronten Rudolf-Wetzer-Straße 7")}
+          <div class="map-caption">Auferstehungskirche · Pfronten</div>`,
         },
         {
           id: "ceremony",
@@ -390,7 +419,9 @@ const I18N = {
           title: "Wedding Ceremony",
           subtitle: "Catholic Leonhardskirche",
           body: `
-            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Catholic Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>`,
+            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Catholic Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>
+            ${mapEmbed("Katholische Leonhardskirche Pfronten")}
+          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -402,7 +433,9 @@ const I18N = {
             <div class="note">
               ${ICONS.pin}
               <div><strong>Parking at the AMERON</strong>We will let you know the parking fees at the AMERON in time.</div>
-            </div>`,
+            </div>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
+          <div class="map-caption">AMERON · Hohenschwangau</div>`,
         },
         {
           id: "coffee",
@@ -410,7 +443,8 @@ const I18N = {
           title: "Coffee & Cake",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>From <strong>14:00</strong>, coffee and cake will be served at the AMERON. Time to arrive, raise a glass and take a breath.</p>`,
+            <p>From <strong>14:00</strong>, coffee and cake will be served at the AMERON. Time to arrive, raise a glass and take a breath.</p>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
         },
         {
           id: "castles",
@@ -419,7 +453,10 @@ const I18N = {
           subtitle: "Hohenschwangau or Neuschwanstein",
           body: `
             <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at <strong>16:00</strong>. The tours will take place where possible.</p>
-            <p>A relaxed alternative: a beautiful walk around the Alpsee, with views of the castles from afar.</p>`,
+            <p>A relaxed alternative: a beautiful walk around the Alpsee, with views of the castles from afar.</p>
+            ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
+            ${mapEmbed("Neuschwanstein Schloss")}
+          <div class="map-caption">Hohenschwangau / Neuschwanstein · Alpsee</div>`,
         },
         {
           id: "dinner",
@@ -427,7 +464,8 @@ const I18N = {
           title: "Dinner & Evening Programme",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>From <strong>18:00</strong> we invite you to dinner and an evening programme at the hotel. We are looking forward to a long, joyful evening with you!</p>`,
+            <p>From <strong>18:00</strong> we invite you to dinner and an evening programme at the hotel. We are looking forward to a long, joyful evening with you!</p>
+            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
         },
       ],
       arrival: {
@@ -556,10 +594,13 @@ const I18N = {
         "We are working on the RSVP right now and will let you know as soon as you can easily confirm or decline online.",
       stepsLabel: "In the meantime",
       steps: [
-        "Save the date: 6 June in Pfronten & Hohenschwangau.",
+        "Save the date: 5 June 2027 in Pfronten & Hohenschwangau.",
         "Book your accommodation early – especially in Hohenschwangau.",
         "Questions? Just write to Simon or Shreetama directly.",
       ],
+      formTitle: "RSVP Form",
+      formIntro: "Enter your response here – so I know in time whether and how you can come.",
+      formCta: "Open form",
     },
     indian: {
       kicker: "27 February 2028 · Kolkata",
@@ -826,17 +867,12 @@ function renderRsvp(d) {
     <div class="tab-panel">
       ${sectionHead(r.kicker, r.title, r.intro)}
 
-      <div class="rsvp-card">
-        <div class="rsvp-copy">
-          <span class="badge-soon">${r.badge}</span>
-          <h3>${r.cardTitle}</h3>
-          <p>${r.cardText}</p>
-        </div>
-        <div class="rsvp-steps">
-          <p class="card-label">${r.stepsLabel}</p>
-          <ol>${steps}</ol>
-        </div>
-      </div>
+      <section class="tally-section">
+        <h3 class="gift-prefs-title">${r.formTitle}</h3>
+        <p class="tally-intro">${r.formIntro}</p>
+        ${tallyEmbed()}
+        <button type="button" class="btn btn-primary tally-submit" data-tally-submit>${r.formCta}</button>
+      </section>
     </div>`;
 }
 
@@ -951,9 +987,9 @@ function updateWeddingUI() {
     if (stampLabel) stampLabel.textContent = "Februar · Kalkutta";
     if (figCaption) figCaption.textContent = "Kalkutta · Indien";
   } else {
-    if (dateEl) dateEl.textContent = "6. Juni";
+    if (dateEl) dateEl.textContent = "5. Juni 2027";
     if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
-    if (stampDate) stampDate.innerHTML = "06<span>·</span>06";
+    if (stampDate) stampDate.innerHTML = "05<span>·</span>06";
     if (stampLabel) stampLabel.textContent = "Juni · Allgäu";
     if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
   }
@@ -1087,6 +1123,14 @@ document.addEventListener("keydown", (event) => {
   moveInGroup("[data-tab]");
 });
 
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-tally-submit]");
+  if (!btn) return;
+  if (TALLY_FORM_URL && !TALLY_FORM_URL.includes("REPLACE_WITH")) {
+    window.open(TALLY_FORM_URL, "_blank", "noopener");
+  }
+});
+
 const header = document.querySelector(".site-header");
 function onScroll() {
   if (!header) return;
@@ -1094,7 +1138,88 @@ function onScroll() {
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 
+
+/* ---------- Decorative floating images ---------- */
+const DECO_IMAGES = [
+  "assets/for marriage1.jpg","assets/for marriage2.jpg","assets/for marriage3.jpg","assets/for marriage4.jpg",
+  "assets/for marriage5.jpg","assets/for marriage6.jpg","assets/for marriage7.jpg","assets/for marriage8.jpg",
+  "assets/for marriage9.jpg","assets/for marriage10.jpg","assets/for marriage11.jpg","assets/for marriage12.jpg",
+  "assets/for marriage13.jpg","assets/for marriage14.jpg","assets/for marriage15.jpg","assets/for marriage16.jpg",
+  "assets/for marriage17.jpg","assets/for marriage18.jpg","assets/for marriage19.jpg","assets/for marriage20.jpg",
+  "assets/for marriage21.jpg","assets/for marriage22.jpg","assets/for marriage23.jpg","assets/for marriage24.jpg",
+  "assets/for marriage25.jpg",
+];
+
+function initDecoLayer() {
+  const layer = document.getElementById("deco-layer");
+  if (!layer) return;
+  const count = 10;
+  const nodes = [];
+  for (let i = 0; i < count; i++) {
+    const img = document.createElement("img");
+    img.className = "deco-float";
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = DECO_IMAGES[Math.floor(Math.random() * DECO_IMAGES.length)];
+    const x = Math.random() * 90 + 2;
+    const y = Math.random() * 70 + 25;
+    img.style.left = x + "%";
+    img.style.top = y + "%";
+    img.style.setProperty("--dur", (14 + Math.random() * 14).toFixed(1) + "s");
+    img.style.setProperty("--delay", (-Math.random() * 10).toFixed(1) + "s");
+    img.style.setProperty("--dx", (Math.random() * 60 - 30).toFixed(0) + "px");
+    img.style.setProperty("--dy", (Math.random() * 60 - 30).toFixed(0) + "px");
+    img.style.setProperty("--rot", (Math.random() * 20 - 10).toFixed(1) + "deg");
+    img.style.setProperty("--op", (0.05 + Math.random() * 0.04).toFixed(3));
+    layer.appendChild(img);
+    nodes.push(img);
+  }
+  // periodically move images to new random positions and swap images
+  setInterval(() => {
+    nodes.forEach((n) => {
+      if (Math.random() < 0.5) return;
+      n.style.left = (Math.random() * 90 + 2) + "%";
+      n.style.top = (Math.random() * 70 + 25) + "%";
+    });
+    const n = nodes[Math.floor(Math.random() * nodes.length)];
+    n.style.opacity = 0;
+    setTimeout(() => {
+      n.src = DECO_IMAGES[Math.floor(Math.random() * DECO_IMAGES.length)];
+      n.style.opacity = "";
+    }, 600);
+  }, 3500);
+}
+
+
+/* ---------- Hero background slideshow ---------- */
+const HERO_IMAGES = [
+  "assets/for marriage1.jpg","assets/for marriage2.jpg","assets/for marriage3.jpg",
+  "assets/for marriage4.jpg","assets/for marriage5.jpg","assets/for marriage6.jpg",
+  "assets/for marriage7.jpg","assets/for marriage8.jpg",
+];
+
+function initHeroSlideshow() {
+  const el = document.getElementById("hero-slideshow");
+  if (!el) return;
+  HERO_IMAGES.forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    if (i === 0) img.classList.add("is-active");
+    el.appendChild(img);
+  });
+  let idx = 0;
+  setInterval(() => {
+    const imgs = el.querySelectorAll("img");
+    imgs[idx].classList.remove("is-active");
+    idx = (idx + 1) % imgs.length;
+    imgs[idx].classList.add("is-active");
+  }, 4000);
+}
+
 /* ---------- Start ---------- */
 
 onScroll();
+initDecoLayer();
+initHeroSlideshow();
 renderAll();
