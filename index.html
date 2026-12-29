@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simon &amp; Shreetama · Hochzeit</title>
+  <title>Shreetama &amp; Simon · Hochzeit</title>
   <meta name="description" content="Wir heiraten! Alle Infos zur deutschen und indischen Hochzeit von Simon und Shreetama.">
   <meta name="theme-color" content="#F6F1E8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232E4336'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%23F6F1E8'%3ES%3C/text%3E%3C/svg%3E">
@@ -13,17 +13,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="deco-layer" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Simon und Shreetama – zum Seitenanfang">
         <span class="brand-mark">S<span class="brand-amp">&amp;</span>S</span>
-        <span class="brand-names">Simon &amp; Shreetama</span>
+        <span class="brand-names">Shreetama &amp; Simon</span>
       </a>
       <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Sprache wählen">
-        <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">DE</button>
+        <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">Deutsch</button>
         <span class="lang-divider" aria-hidden="true"></span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">English</button>
       </div>
     </div>
   </header>
@@ -32,10 +31,10 @@
     <section class="hero section-deco" aria-labelledby="hero-title">
       <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Wir heiraten</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow"><span class="kicker-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.41 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.59 8-8 8Zm0-14c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6Z"/><path d="M12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg></span>Wir heiraten</p>
         <h1 class="hero-names" id="hero-title">
-          <span>Simon</span>
-          <span class="hero-amp-line"><em>&amp;</em> Shreetama</span>
+          <span>Shreetama</span>
+          <span class="hero-amp-line"><em>&amp;</em> Simon</span>
         </h1>
         <p class="hero-lead" data-i18n="hero.lead"></p>
         <dl class="hero-meta">
@@ -66,11 +65,10 @@
 
     <section class="wedding-switch-section section-deco" id="wedding" aria-labelledby="wedding-switch-title">
       <div class="switch-heading">
-        <p class="section-kicker" data-i18n="switch.kicker">Zwei Hochzeiten</p>
+        <p class="section-kicker" data-i18n="switch.kicker"><span class="kicker-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.41 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.59 8-8 8Zm0-14c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6Z"/><path d="M12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg></span></p>
       </div>
       <div class="wedding-switch" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
         <button type="button" class="wedding-card is-active" role="tab" id="wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
-          <span class="wedding-card-index" aria-hidden="true">01</span>
           <span class="wedding-card-body">
             <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
             <span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span>
@@ -80,7 +78,6 @@
           </span>
         </button>
         <button type="button" class="wedding-card" role="tab" id="wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
-          <span class="wedding-card-index" aria-hidden="true">02</span>
           <span class="wedding-card-body">
             <span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span>
             <span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span>
@@ -94,6 +91,7 @@
       <div class="wedding-panel german-panel" id="germanPanel" role="tabpanel" aria-labelledby="wedding-tab-german">
         <div class="tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Bereiche der deutschen Hochzeit">
           <button type="button" class="tab-btn is-active" role="tab" id="tab-plan" aria-selected="true" aria-controls="germanContent" tabindex="0" data-tab="plan" data-i18n="tabs.plan">Plan</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-arrival" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="arrival" data-i18n="tabs.arrival">Anreise</button>
           <button type="button" class="tab-btn" role="tab" id="tab-stays" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="stays" data-i18n="tabs.stays">Unterkünfte</button>
           <button type="button" class="tab-btn" role="tab" id="tab-gifts" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="gifts" data-i18n="tabs.gifts">Geschenke</button>
           <button type="button" class="tab-btn" role="tab" id="tab-rsvp" aria-selected="false" aria-controls="germanContent" tabindex="-1" data-tab="rsvp" data-i18n="tabs.rsvp">Rückmeldung</button>
@@ -115,7 +113,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span class="footer-names">Simon &amp; Shreetama</span>
+        <span class="footer-names">Shreetama &amp; Simon</span>
         <span class="footer-dot" aria-hidden="true">·</span>
         <span data-i18n="footer.note">Mit Liebe vorbereitet</span>
         <a class="footer-top" href="#top">

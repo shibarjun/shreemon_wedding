@@ -150,9 +150,10 @@ figure {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: 1280px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 18px 40px;
+  width: 100%;
 }
 
 .brand {
@@ -383,6 +384,53 @@ figure {
   stroke-linejoin: round;
 }
 
+/* ---------- Minimal icons ---------- */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+}
+
+.kicker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-right: 10px;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
+.kicker-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--gold);
+}
+
 .badge-soon {
   display: inline-flex;
   align-items: center;
@@ -449,17 +497,28 @@ figure {
 }
 
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
   gap: clamp(36px, 6vw, 92px);
-  max-width: 1280px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: clamp(40px, 6vw, 84px) 40px clamp(44px, 6vw, 80px);
 }
 
 .hero-copy {
   animation: fadeUp 0.9s var(--ease) both;
+}
+
+.hero-copy,
+.hero-copy * {
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(255, 255, 255, 0.35);
+}
+
+.hero-names,
+.hero-names * {
+  text-shadow: 0 3px 8px rgba(255, 255, 255, 0.7), 0 6px 16px rgba(255, 255, 255, 0.45);
 }
 
 .hero-names {
@@ -640,8 +699,8 @@ figure {
 /* ---------- Wedding switch ---------- */
 
 .wedding-switch-section {
-  max-width: 1280px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0 40px 48px;
   scroll-margin-top: 96px;
 }
@@ -821,8 +880,8 @@ figure {
 /* ---------- Content shell & tabs ---------- */
 
 .content-shell {
-  max-width: 1180px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0 40px 96px;
   scroll-margin-top: 90px;
 }
@@ -1395,6 +1454,57 @@ figure {
   height: auto;
 }
 
+.sheet-embed {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.gift-sheet {
+  width: 100%;
+  height: 600px;
+  border: 0;
+  display: block;
+}
+
+.sheet-link {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.sheet-link a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--gold-soft) 100%);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -10px rgba(46, 67, 54, 0.25);
+  transition: background 0.3s var(--ease), color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+
+.sheet-link a:hover {
+  border-color: var(--green);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--cream) 100%);
+  color: var(--green-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -14px rgba(46, 67, 54, 0.35);
+}
+
+.sheet-link a:active {
+  transform: translateY(0);
+}
+
 .accordion-body .arrival-outro {
   margin-top: 14px;
   font-size: 13.5px;
@@ -1403,72 +1513,9 @@ figure {
 
 
 
-#deco-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.deco-float {
-  position: absolute;
-  opacity: 0.07;
-  transition: left 4s ease-in-out, top 4s ease-in-out;
-  filter: grayscale(40%) blur(0.3px);
-  border-radius: 18px;
-  mix-blend-mode: multiply;
-  user-select: none;
-  will-change: transform;
-  max-width: 220px;
-  height: auto;
-  animation: decoFloat var(--dur, 18s) ease-in-out infinite alternate;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes decoFloat {
-  0% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
-  50% { transform: translate(var(--dx, 40px), var(--dy, -30px)) rotate(calc(var(--rot, 0deg) + 6deg)); }
-  100% { transform: translate(calc(var(--dx, 40px) * -0.6), calc(var(--dy, -30px) * -0.4)) rotate(calc(var(--rot, 0deg) - 4deg)); }
-}
-
-@media (max-width: 768px) {
-  .deco-float { max-width: 120px; }
-}
-
-.deco-img {
-  position: absolute;
-  opacity: 0.06;
-  filter: grayscale(30%) blur(0.2px);
-  border-radius: 18px;
-  pointer-events: none;
-  user-select: none;
-  mix-blend-mode: multiply;
-  z-index: 0;
-  transform: rotate(var(--rot, 0deg));
-  max-width: 260px;
-  height: auto;
-}
-
 .section-deco {
   position: relative;
   overflow: hidden;
-}
-
-.section-deco > .deco-img {
-  position: absolute;
-  top: var(--top, 40px);
-  right: var(--right, 40px);
-  width: var(--w, 220px);
-  opacity: var(--op, 0.06);
-}
-
-@media (max-width: 768px) {
-  .deco-img { max-width: 140px; }
-  .section-deco > .deco-img { width: 120px; }
 }
 
 /* ---------- Stays ---------- */

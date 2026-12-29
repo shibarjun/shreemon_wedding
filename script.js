@@ -12,9 +12,12 @@ const LINKS = {
   hotelMueller: "https://maps.app.goo.gl/CuyCaUGrnRAGVauP7",
   alpenstuben: "https://maps.app.goo.gl/t2Z1gzpJwSgxDZij9",
   hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
+  giftSheet: "https://docs.google.com/spreadsheets/d/1MYBMXMgauBKYh07H0bYWSL78mVVImMq4N_xgnGe0tqE/edit?usp=sharing",
 };
 
 const TALLY_FORM_URL = "https://tally.so/r/NqpZV0";
+
+const WISHLIST_API = "https://script.google.com/macros/s/AKfycbzf0JypbJsk-zO4VzFKZ87p3hzvnDo5Tr3RzpWbPS5Nj8wDSo7e_yqQnB0KrheKlb1H4A/exec"; // paste your Apps Script Web App URL here
 
 const tallyEmbed = () => {
   if (!TALLY_FORM_URL || TALLY_FORM_URL.includes("REPLACE_WITH")) {
@@ -36,6 +39,12 @@ const ICONS = {
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>',
   tip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
   gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.6-3.7-5.8-3.6-5.8-1.2C6.2 8.6 9.3 8 12 8Zm0 0c1.6-3.7 5.8-3.6 5.8-1.2C17.8 8.6 14.7 8 12 8Z"/></svg>',
+  ring: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.41 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.59 8-8 8Zm0-14c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6Z"/><path d="M12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2Zm0 16H5V9h14v10Z"/><path d="M16 2V4H6V2H5v16h14V2h-1Z"/><path d="M11 7h2v2h-2V7Zm4 0h2v2h-2V7Z"/><path d="M7 7h2v2H7V7Z"/></svg>',
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8Z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4L12 13l-4-4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Z"/><path d="M20 6h-7l5 5Z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44-2.83 3.76-5.14 6.59-6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1-.45 1-1V2c0-.55-.45-1-1-1-1.24 0-2.47.2-3.57.57-.12.36-.03.76.24 1.02l2.2 2.2c1.45 1.45 3.38 3.84 5.12 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1-.45 1-1v-.17c0-.55-.45-1-1-1-1.24 0-2.47.2-3.57.57-.12.36-.03.76.24 1.02l2.2 2.2c1.45 1.45 3.38 3.84 5.12 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1-.45 1-1v-.17c0-.55-.45-1-1-1-.11-.1-.21-.15-.32-.17-.47-.1-.95-.07-1.43.15l-1.6 1.6c-2.85 1.44-5.14 3.76-6.59 6.59l-2.2 2.2c-.27.27-.67.36-1.02.24-1.12-.37-2.33-.57-3.57-.57-.55 0-1 .45-1 1v.17c0 .55.45 1 1 1 1.24 0 2.47-.2 3.57-.57.12-.36.03-.76-.24-1.02l-2.2-2.2c-1.45-1.45-3.38-3.84-5.12-6.59l-2.2 2.2c-.27.27-.67.36-1.02.24-1.12-.37-2.33-.57-3.57-.57-.55 0-1 .45-1 1v.17c0 .55.45 1 1 1 .11.1.21.15.32.17.47.1.95.07 1.43-.15l1.6-1.6c2.85-1.44 5.14-3.76 6.59-6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12-.37 2.33-.57 3.57-.57.55 0 1-.45 1-1v-.17c0-.55-.45-1-1-1-.11-.1-.21-.15-.32-.17-.47-.1-.95-.07-1.43.15l1.6-1.6c2.85-1.44 5.14-3.76 6.59-6.59Z"/></svg>',
 };
 
 const I18N = {
@@ -44,9 +53,9 @@ const I18N = {
      ======================================================= */
   de: {
     meta: {
-      title: "Simon & Shreetama · Hochzeit",
+      title: "Shreetama & Simon · Hochzeit",
       description:
-        "Wir heiraten! Alle Infos zur deutschen und indischen Hochzeit von Simon und Shreetama.",
+        "Wir heiraten! Alle Infos zur deutschen und indischen Hochzeit von Shreetama und Simon.",
     },
     brandAria: "Simon und Shreetama – zum Seitenanfang",
     langAria: "Sprache wählen",
@@ -56,7 +65,7 @@ const I18N = {
     },
     hero: {
       eyebrow: "Wir heiraten",
-      lead: "Zwei Hochzeiten, zwei Kulturen und Menschen, die wir lieben. Wir freuen uns riesig, diesen Weg mit euch zu feiern.",
+      lead: "Shreetama und Simon heiraten. Zwei Kulturen, ein Tag voller Liebe – wir freuen uns riesig, diesen Weg mit euch zu feiern.",
       dateLabel: "Save the Date",
       date: "5. Juni 2027",
       placeLabel: "Wo",
@@ -68,7 +77,7 @@ const I18N = {
       stamp: "Juni · Allgäu",
     },
     switch: {
-      kicker: "Zwei Hochzeiten",
+      kicker: "Unsere Feiern",
       label: "Welche Feier möchtet ihr entdecken?",
       aria: "Hochzeit auswählen",
       german: "Deutsche Hochzeit",
@@ -79,6 +88,7 @@ const I18N = {
     tabs: {
       aria: "Bereiche der deutschen Hochzeit",
       plan: "Plan",
+      arrival: "Anreise",
       stays: "Booking",
       gifts: "Wunschliste",
       rsvp: "Formular",
@@ -270,7 +280,7 @@ const I18N = {
       indianText:
         "Wer zur indischen Hochzeit kommt, hebt sein Geschenk bitte bis dahin auf. Als Teil des dort ohnehin viel umfangreicheren Programms gibt es nämlich eine eigene, gemeinsame Geschenke-Übergabe-Zeremonie.",
       tableTitle: "Geschenke",
-      tableSub: "Trage hier den Geschenknamen und, wer das Geschenk geben möchte, ein.",
+      tableSub: "Falls ihr dennoch etwas schenken möchtet: Hier ist eine Liste, aus der ihr etwas auswählen könnt. Tragt bitte euren Namen neben das Geschenk ein, das ihr verschenken möchtet. Ihr könnt die Liste über den Button unten bearbeiten.",
       headers: ["Geschenk", "Wer gibt das Geschenk?"],
       rows: [
         ["x", ""],
@@ -284,11 +294,11 @@ const I18N = {
       kicker: "Rückmeldung",
       title: "Seid ihr dabei?",
       intro:
-        "Wir würden uns riesig freuen, mit euch zu feiern. Die Rückmeldung wird hier bald möglich sein.",
-      badge: "Bald verfügbar",
-      cardTitle: "Das Formular kommt bald",
+        "Wir würden uns riesig freuen, mit euch zu feiern. Hinterlasst uns hier einfach eine kurze Rückmeldung, ob ihr dabei seid.",
+      badge: "Jetzt verfügbar",
+      cardTitle: "RSVP-Formular",
       cardText:
-        "Wir arbeiten gerade an der Rückmeldung und geben euch Bescheid, sobald ihr eure Zu- oder Absage bequem online eintragen könnt.",
+        "Tragt hier ein, ob ihr kommen könnt – so können wir uns rechtzeitig vorbereiten.",
       stepsLabel: "Bis dahin gilt",
       steps: [
         "Save the Date vormerken: 5. Juni 2027 in Pfronten & Hohenschwangau.",
@@ -296,7 +306,7 @@ const I18N = {
         "Fragen? Schreibt Simon oder Shreetama einfach direkt an.",
       ],
       formTitle: "RSVP-Formular",
-      formIntro: "Trage hier deine Rückmeldung ein – so weiß ich rechtzeitig, ob und wie kommen kannst.",
+      formIntro: "Tragt hier ein, ob ihr kommen könnt – so wissen wir rechtzeitig, wer dabei ist.",
       formCta: "Formular öffnen",
     },
     indian: {
@@ -334,8 +344,8 @@ const I18N = {
       contactLabel: "Kontaktdaten",
       contact:
         "Bei jeglichen Fragen, Anmerkungen oder sonstigen Anliegen könnt ihr euch natürlich jederzeit an uns wenden, am besten per WhatsApp:\n\n" +
-        "Simon Kleinpaß, +49 162 7485432 (auch Signal)\n" +
         "Shreetama Mandal, +49 160 97523204\n" +
+        "Simon Kleinpaß, +49 162 7485432 (auch Signal)\n" +
         "Sabine Kleinpaß (Simons Mama), +49 178 2763475",
       note: "Mit Liebe vorbereitet",
       top: "Nach oben",
@@ -347,9 +357,9 @@ const I18N = {
      ======================================================= */
   en: {
     meta: {
-      title: "Simon & Shreetama · Wedding",
+      title: "Shreetama & Simon · Wedding",
       description:
-        "We are getting married! All the details about the German and Indian weddings of Simon and Shreetama.",
+        "We are getting married! All the details about the German and Indian weddings of Shreetama and Simon.",
     },
     brandAria: "Simon and Shreetama – back to top",
     langAria: "Choose language",
@@ -359,7 +369,7 @@ const I18N = {
     },
     hero: {
       eyebrow: "We are getting married",
-      lead: "Two weddings, two cultures and the people we love. We could not be happier to celebrate this journey with you.",
+      lead: "Shreetama and Simon are getting married. Two cultures, one day full of love – we are so happy to celebrate this journey with you.",
       dateLabel: "Save the Date",
       date: "5 June 2027",
       placeLabel: "Where",
@@ -371,7 +381,7 @@ const I18N = {
       stamp: "June · Allgäu",
     },
     switch: {
-      kicker: "Two weddings",
+      kicker: "Our celebrations",
       label: "Which celebration would you like to explore?",
       aria: "Choose a wedding",
       german: "German Wedding",
@@ -382,6 +392,7 @@ const I18N = {
     tabs: {
       aria: "Sections of the German wedding",
       plan: "Plan",
+      arrival: "Getting there",
       stays: "Bookings",
       gifts: "Wish list",
       rsvp: "Form",
@@ -573,7 +584,7 @@ const I18N = {
       indianText:
         "If you are coming to the Indian wedding, please keep your gift until then. As part of the programme there – which is much bigger anyway – there is a joint gift-giving ceremony.",
       tableTitle: "Gifts",
-      tableSub: "Enter the gift name and who will give it.",
+      tableSub: "If you would still like to give a gift: here is a list you can choose from. Please write your name next to the gift you would like to give. You can edit the list using the button below.",
       headers: ["Gift", "Who will give the gift?"],
       rows: [
         ["x", ""],
@@ -587,11 +598,11 @@ const I18N = {
       kicker: "RSVP",
       title: "Will you be there?",
       intro:
-        "We would love to celebrate with you. You will soon be able to let us know right here.",
-      badge: "Coming soon",
-      cardTitle: "The form is coming soon",
+        "We would love to celebrate with you. Please let us know here whether you can join us.",
+      badge: "Available now",
+      cardTitle: "RSVP Form",
       cardText:
-        "We are working on the RSVP right now and will let you know as soon as you can easily confirm or decline online.",
+        "Enter your response here – so we can plan ahead and know who's coming.",
       stepsLabel: "In the meantime",
       steps: [
         "Save the date: 5 June 2027 in Pfronten & Hohenschwangau.",
@@ -599,7 +610,7 @@ const I18N = {
         "Questions? Just write to Simon or Shreetama directly.",
       ],
       formTitle: "RSVP Form",
-      formIntro: "Enter your response here – so I know in time whether and how you can come.",
+      formIntro: "Enter your response here – so we know in time who can come.",
       formCta: "Open form",
     },
     indian: {
@@ -637,8 +648,8 @@ const I18N = {
       contactLabel: "Contact details",
       contact:
         "For any questions, comments or other enquiries, please feel free to reach out to us at any time, preferably via WhatsApp:\n\n" +
-        "Simon Kleinpaß, +49 162 7485432 (also Signal)\n" +
         "Shreetama Mandal, +49 160 97523204\n" +
+        "Simon Kleinpaß, +49 162 7485432 (also Signal)\n" +
         "Sabine Kleinpaß (Simon's mum), +49 178 2763475",
       note: "Made with love",
       top: "Back to top",
@@ -696,10 +707,11 @@ function accordionPanel(id, open, body) {
     </div>`;
 }
 
-function sectionHead(kicker, title, lead) {
+function sectionHead(kicker, title, lead, icon) {
+  const iconHtml = icon ? `<span class="kicker-icon">${ICONS[icon]}</span>` : "";
   return `
     <header class="section-head">
-      <span class="section-kicker">${kicker}</span>
+      <span class="section-kicker">${iconHtml}${kicker}</span>
       <h2>${title}</h2>
       <p class="lead">${lead}</p>
     </header>`;
@@ -725,43 +737,40 @@ function renderPlan(d) {
     })
     .join("");
 
-  const arrivalOpen = state.open.has("arrival");
-  const rows = p.arrival.rows
+  return `
+    <div class="tab-panel">
+      ${sectionHead(p.kicker, p.title, p.intro, "calendar")}
+      <div class="timeline">${items}</div>
+    </div>`;
+}
+
+function renderArrival(d) {
+  const a = d.plan.arrival;
+  const rows = a.rows
     .map((row) => {
       const link = row.link
         ? `<a class="inline-link cell-link" href="${row.link}" ${externalAttrs()}>${row.linkLabel}${ICONS.external}${newTabLabel(d)}</a>`
         : "";
       return `
         <tr>
-          <td data-label="${p.arrival.colMode}"><span class="mode">${row.mode}</span></td>
-          <td data-label="${p.arrival.colHow}">${row.how}${link}</td>
+          <td data-label="${a.colMode}"><span class="mode">${row.mode}</span></td>
+          <td data-label="${a.colHow}">${row.how}${link}</td>
         </tr>`;
     })
     .join("");
 
-  const arrivalBody = `
-    <p>${p.arrival.intro}</p>
-    <table class="travel-table">
-      <thead>
-        <tr><th scope="col">${p.arrival.colMode}</th><th scope="col">${p.arrival.colHow}</th></tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <p class="arrival-outro">${p.arrival.outro}</p>`;
-
   return `
     <div class="tab-panel">
-      ${sectionHead(p.kicker, p.title, p.intro)}
-      <div class="timeline">${items}</div>
+      ${sectionHead(a.kicker, a.title, a.subtitle, "pin")}
       <div class="arrival-block">
-        <div class="arrival-head">
-          <span class="section-kicker">${p.arrival.kicker}</span>
-          <h3>${p.arrival.title}</h3>
-        </div>
-        <div class="accordion-card${arrivalOpen ? " is-open" : ""}">
-          ${accordionTrigger({ id: "arrival", title: p.arrival.subtitle, subtitle: p.arrival.triggerHint, open: arrivalOpen, extraClass: "trigger-card" })}
-          ${accordionPanel("arrival", arrivalOpen, arrivalBody)}
-        </div>
+        <p>${a.intro}</p>
+        <table class="travel-table">
+          <thead>
+            <tr><th scope="col">${a.colMode}</th><th scope="col">${a.colHow}</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="arrival-outro">${a.outro}</p>
       </div>
     </div>`;
 }
@@ -797,7 +806,7 @@ function renderStays(d) {
 
   return `
     <div class="tab-panel">
-      ${sectionHead(s.kicker, s.title, s.intro)}
+      ${sectionHead(s.kicker, s.title, s.intro, "home")}
 
       <section class="featured-stay" aria-label="${f.name}">
         <div class="featured-copy">
@@ -833,27 +842,18 @@ function renderStays(d) {
 
 function renderGifts(d) {
   const g = d.gifts;
-
-  const rows = g.rows
-        .map(
-          (row) =>
-            `<tr><td contenteditable="true" role="textbox" aria-label="${g.headers[0]}">${row[0]}</td><td contenteditable="true" role="textbox" aria-label="${g.headers[1]}">${row[1]}</td></tr>`
-        )
-        .join("");
+  const SHEET_EMBED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxlhQJLjgwJ-alj6A-3FkkcHso_luf96U_WAjNcmk6cJyt4jKwPYh5TeaX0FmU_OQlB3GtaZqP3SeQ/pubhtml?gid=0&single=true&widget=true&headers=false&chrome=false&t=" + Date.now();
 
   return `
     <div class="tab-panel">
-      ${sectionHead(g.kicker, g.title, g.intro)}
+      ${sectionHead(g.kicker, g.title, g.intro, "gift")}
 
       <section class="gift-table-section">
-        <h3 class="gift-prefs-title">${g.tableTitle}</h3>
         <p class="gift-table-sub">${g.tableSub}</p>
-        <table class="travel-table gift-table">
-          <thead>
-            <tr>${g.headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
+        <div class="sheet-embed">
+          <iframe class="gift-sheet" src="${SHEET_EMBED}" title="Wishlist" loading="lazy"></iframe>
+        </div>
+        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>Wunschliste bearbeiten${newTabLabel(d)}</a></p>
       </section>
     </div>`;
 }
@@ -865,7 +865,7 @@ function renderRsvp(d) {
 
   return `
     <div class="tab-panel">
-      ${sectionHead(r.kicker, r.title, r.intro)}
+      ${sectionHead(r.kicker, r.title, r.intro, "mail")}
 
       <section class="tally-section">
         <h3 class="gift-prefs-title">${r.formTitle}</h3>
@@ -878,6 +878,7 @@ function renderRsvp(d) {
 
 const TAB_RENDERERS = {
   plan: renderPlan,
+  arrival: renderArrival,
   stays: renderStays,
   gifts: renderGifts,
   rsvp: renderRsvp,
@@ -1139,63 +1140,13 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 
 
-/* ---------- Decorative floating images ---------- */
-const DECO_IMAGES = [
-  "assets/for marriage1.jpg","assets/for marriage2.jpg","assets/for marriage3.jpg","assets/for marriage4.jpg",
-  "assets/for marriage5.jpg","assets/for marriage6.jpg","assets/for marriage7.jpg","assets/for marriage8.jpg",
-  "assets/for marriage9.jpg","assets/for marriage10.jpg","assets/for marriage11.jpg","assets/for marriage12.jpg",
-  "assets/for marriage13.jpg","assets/for marriage14.jpg","assets/for marriage15.jpg","assets/for marriage16.jpg",
-  "assets/for marriage17.jpg","assets/for marriage18.jpg","assets/for marriage19.jpg","assets/for marriage20.jpg",
-  "assets/for marriage21.jpg","assets/for marriage22.jpg","assets/for marriage23.jpg","assets/for marriage24.jpg",
-  "assets/for marriage25.jpg",
-];
-
-function initDecoLayer() {
-  const layer = document.getElementById("deco-layer");
-  if (!layer) return;
-  const count = 10;
-  const nodes = [];
-  for (let i = 0; i < count; i++) {
-    const img = document.createElement("img");
-    img.className = "deco-float";
-    img.alt = "";
-    img.loading = "lazy";
-    img.src = DECO_IMAGES[Math.floor(Math.random() * DECO_IMAGES.length)];
-    const x = Math.random() * 90 + 2;
-    const y = Math.random() * 70 + 25;
-    img.style.left = x + "%";
-    img.style.top = y + "%";
-    img.style.setProperty("--dur", (14 + Math.random() * 14).toFixed(1) + "s");
-    img.style.setProperty("--delay", (-Math.random() * 10).toFixed(1) + "s");
-    img.style.setProperty("--dx", (Math.random() * 60 - 30).toFixed(0) + "px");
-    img.style.setProperty("--dy", (Math.random() * 60 - 30).toFixed(0) + "px");
-    img.style.setProperty("--rot", (Math.random() * 20 - 10).toFixed(1) + "deg");
-    img.style.setProperty("--op", (0.05 + Math.random() * 0.04).toFixed(3));
-    layer.appendChild(img);
-    nodes.push(img);
-  }
-  // periodically move images to new random positions and swap images
-  setInterval(() => {
-    nodes.forEach((n) => {
-      if (Math.random() < 0.5) return;
-      n.style.left = (Math.random() * 90 + 2) + "%";
-      n.style.top = (Math.random() * 70 + 25) + "%";
-    });
-    const n = nodes[Math.floor(Math.random() * nodes.length)];
-    n.style.opacity = 0;
-    setTimeout(() => {
-      n.src = DECO_IMAGES[Math.floor(Math.random() * DECO_IMAGES.length)];
-      n.style.opacity = "";
-    }, 600);
-  }, 3500);
-}
-
-
 /* ---------- Hero background slideshow ---------- */
 const HERO_IMAGES = [
-  "assets/for marriage1.jpg","assets/for marriage2.jpg","assets/for marriage3.jpg",
-  "assets/for marriage4.jpg","assets/for marriage5.jpg","assets/for marriage6.jpg",
-  "assets/for marriage7.jpg","assets/for marriage8.jpg",
+  "assets/for marriage1.jpg","assets/for marriage2.jpg","assets/for marriage3.jpg","assets/for marriage4.jpg","assets/for marriage5.jpg",
+  "assets/for marriage6.jpg","assets/for marriage7.jpg","assets/for marriage8.jpg","assets/for marriage9.jpg","assets/for marriage10.jpg",
+  "assets/for marriage11.jpg","assets/for marriage12.jpg","assets/for marriage13.jpg","assets/for marriage14.jpg","assets/for marriage15.jpg",
+  "assets/for marriage16.jpg","assets/for marriage17.jpg","assets/for marriage18.jpg","assets/for marriage19.jpg","assets/for marriage20.jpg",
+  "assets/for marriage21.jpg","assets/for marriage22.jpg","assets/for marriage23.jpg","assets/for marriage24.jpg","assets/for marriage25.jpg",
 ];
 
 function initHeroSlideshow() {
@@ -1220,6 +1171,5 @@ function initHeroSlideshow() {
 /* ---------- Start ---------- */
 
 onScroll();
-initDecoLayer();
 initHeroSlideshow();
 renderAll();
