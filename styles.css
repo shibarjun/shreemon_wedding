@@ -1,5 +1,5 @@
 /* =========================================================
-   Simon & Shreetama — wedding website
+   Shreemon — wedding website
    Editorial, minimal, warm.
    ========================================================= */
 
@@ -159,7 +159,7 @@ figure {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
   text-decoration: none;
   min-width: 0;
 }
@@ -168,38 +168,27 @@ figure {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
   flex: 0 0 auto;
-  padding-bottom: 1px;
-  border: 1px solid var(--line-strong);
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 1px solid var(--green-deep);
   border-radius: 50%;
   font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   white-space: nowrap;
-  color: var(--green);
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  color: var(--green-deep);
+  background: transparent;
 }
 
 .brand:hover .brand-mark {
   color: var(--cream);
-  background: var(--green);
-  border-color: var(--green);
-}
-
-.brand-amp {
-  margin: 0 1px;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-  font-size: 0.86em;
-}
-
-.brand:hover .brand-amp {
-  color: var(--gold-soft);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
 }
 
 .brand-names {

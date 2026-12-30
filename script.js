@@ -1,5 +1,5 @@
 /* =========================================================
-   Simon & Shreetama — wedding website
+   Shreemon — wedding website
    Language switching (DE/EN), wedding switch, tabs and
    expandable plan details. No dependencies.
    ========================================================= */
@@ -117,6 +117,7 @@ const I18N = {
               <li>Toiletten sind vor Ort verfügbar.</li>
               <li>Parken könnt ihr an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.</li>
             </ul>
+            <p class="goto-arrival">Wie ihr hinkommt: <a class="inline-link" data-goto-tab="arrival">Zur Anreise →</a></p>
             ${mapEmbed("Auferstehungskirche Pfronten Rudolf-Wetzer-Straße 7")}
           <div class="map-caption">Auferstehungskirche · Pfronten</div>`,
         },
@@ -124,9 +125,9 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Trauung",
-          subtitle: "Katholische Leonhardskirche",
+          subtitle: "Leonhardskirche",
           body: `
-            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der katholischen Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>
+            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
           <div class="map-caption">Leonhardskirche · Pfronten</div>`,
         },
@@ -187,11 +188,11 @@ const I18N = {
         rows: [
           {
             mode: "Flugzeug",
-            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug (mehrere Umstiege) zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug über Kempten (Allgäu) oder Garmisch-Partenkirchen zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
           },
           {
             mode: "Zug",
-            how: "Zum Bahnhof Pfronten-Ried fahren. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Zum Bahnhof Pfronten-Ried fahren. Beste Verbindungen: über Kempten (Allgäu) – Umstieg in Kempten, weiter nach Pfronten-Ried – oder über Garmisch-Partenkirchen und Reutte. Von dort sind es 15 Minuten zu Fuß.",
           },
           {
             mode: "Auto",
@@ -270,6 +271,7 @@ const I18N = {
       intro:
         "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
       prefsTitle: "Wenn ihr trotzdem etwas schenken möchtet",
+      editButton: "Wunschliste bearbeiten",
       simonLabel: "Für Simon",
       simonText:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
@@ -406,7 +408,7 @@ const I18N = {
         {
           id: "meet",
           time: "11:00",
-          title: "Meet & Greet",
+          title: "Meeting point",
           subtitle: "Auferstehungskirche Pfronten",
           body: `
             <p>We will meet from <strong>11:00</strong> at the Auferstehungskirche (Resurrection Church) in Pfronten.</p>
@@ -421,6 +423,7 @@ const I18N = {
               <li>Toilets are available on site.</li>
               <li>You can park at the church, at Leonhardsplatz or at Grundschule Pfronten.</li>
             </ul>
+            <p class="goto-arrival">How to get here: <a class="inline-link" data-goto-tab="arrival">Getting there →</a></p>
             ${mapEmbed("Auferstehungskirche Pfronten Rudolf-Wetzer-Straße 7")}
           <div class="map-caption">Auferstehungskirche · Pfronten</div>`,
         },
@@ -428,9 +431,9 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Wedding Ceremony",
-          subtitle: "Catholic Leonhardskirche",
+          subtitle: "Leonhardskirche",
           body: `
-            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Catholic Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>
+            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
           <div class="map-caption">Leonhardskirche · Pfronten</div>`,
         },
@@ -491,11 +494,11 @@ const I18N = {
         rows: [
           {
             mode: "Plane",
-            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train (with several changes) to Pfronten-Ried station. From there it is a 15-minute walk.",
+            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train via Kempten (Allgäu) or Garmisch-Partenkirchen to Pfronten-Ried station. From there it is a 15-minute walk.",
           },
           {
             mode: "Train",
-            how: "Take the train to Pfronten-Ried station. From there it is a 15-minute walk.",
+            how: "Take the train to Pfronten-Ried station. Best routes: via Kempten (Allgäu) – change in Kempten, continue to Pfronten-Ried – or via Garmisch-Partenkirchen and Reutte. From there it is a 15-minute walk.",
           },
           {
             mode: "Car",
@@ -574,6 +577,7 @@ const I18N = {
       intro:
         "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
       prefsTitle: "If you would still like to give a gift",
+      editButton: "Wunschliste bearbeiten",
       simonLabel: "For Simon",
       simonText:
         "Even if this may not match Indian tradition: I do not need any kitchen appliances – I already have everything I need, and at my next work-related move the plugs will not fit anyway. I do not need any more clothes either; my three wardrobes are full already. I would much rather receive <em>an experience, a trip or something handmade</em>. And most importantly, I love the surprise – so feel free to be creative!",
@@ -663,7 +667,7 @@ const state = {
   lang: "de",
   wedding: "german",
   tab: "plan",
-  open: new Set(["meet"]),
+  open: new Set([]),
 };
 
 const root = document.documentElement;
@@ -853,7 +857,7 @@ function renderGifts(d) {
         <div class="sheet-embed">
           <iframe class="gift-sheet" src="${SHEET_EMBED}" title="Wishlist" loading="lazy"></iframe>
         </div>
-        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>Wunschliste bearbeiten${newTabLabel(d)}</a></p>
+        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>${g.editButton}${newTabLabel(d)}</a></p>
       </section>
     </div>`;
 }
@@ -1063,6 +1067,19 @@ document.addEventListener("click", (event) => {
       updateTabsUI();
       renderGerman();
     }
+    return;
+  }
+
+  const gotoTab = target.closest("[data-goto-tab]");
+  if (gotoTab) {
+    event.preventDefault();
+    const nextTab = gotoTab.dataset.gotoTab;
+    if (nextTab && nextTab !== state.tab) {
+      state.tab = nextTab;
+      updateTabsUI();
+      renderGerman();
+    }
+    scrollToSection("content");
     return;
   }
 
