@@ -16,16 +16,22 @@ const LINKS = {
   db: "https://www.bahn.de",
 };
 
-const TALLY_FORM_URL = "https://tally.so/r/NqpZV0";
+const TALLY_FORM_URLS = {
+  de: "https://tally.so/r/NqpZV0",
+  en: "https://tally.so/r/vX4Jlv",
+};
+
+const getTallyFormUrl = () => TALLY_FORM_URLS[state.lang];
 
 const WISHLIST_API = "https://script.google.com/macros/s/AKfycbzf0JypbJsk-zO4VzFKZ87p3hzvnDo5Tr3RzpWbPS5Nj8wDSo7e_yqQnB0KrheKlb1H4A/exec"; // paste your Apps Script Web App URL here
 
 const tallyEmbed = () => {
-  if (!TALLY_FORM_URL || TALLY_FORM_URL.includes("REPLACE_WITH")) {
+  const formUrl = getTallyFormUrl();
+  if (!formUrl || formUrl.includes("REPLACE_WITH")) {
     return `<div class="tally-placeholder"><strong>RSVP-Formular folgt.</strong> Die Tally-Umleitung wird bald eingebunden.</div>`;
   }
-  return `<iframe class="tally-frame" src="${TALLY_FORM_URL}" title="RSVP-Formular" loading="lazy" allowfullscreen></iframe>
-    <p class="tally-hint">Das Formular wird direkt hier ausgefüllt. Alternativ kannst du es <a href="${TALLY_FORM_URL}" target="_blank" rel="noopener">in einem neuen Tab</a> öffnen.</p>`;
+  return `<iframe class="tally-frame" src="${formUrl}" title="RSVP-Formular" loading="lazy" allowfullscreen></iframe>
+    <p class="tally-hint">Das Formular wird direkt hier ausgefüllt. Alternativ kannst du es <a href="${formUrl}" target="_blank" rel="noopener">in einem neuen Tab</a> öffnen.</p>`;
 };
 
 const mapEmbed = (query) =>
@@ -1149,8 +1155,9 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-tally-submit]");
   if (!btn) return;
-  if (TALLY_FORM_URL && !TALLY_FORM_URL.includes("REPLACE_WITH")) {
-    window.open(TALLY_FORM_URL, "_blank", "noopener");
+  const formUrl = getTallyFormUrl();
+  if (formUrl && !formUrl.includes("REPLACE_WITH")) {
+    window.open(formUrl, "_blank", "noopener");
   }
 });
 
