@@ -146,6 +146,7 @@ figure {
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -190,6 +191,81 @@ figure {
   color: var(--green-deep);
   background: transparent;
   border: none;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.header-controls .wedding-switch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(252, 249, 243, 0.72);
+}
+
+.header-controls .wedding-card {
+  width: auto;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.header-controls .wedding-card:hover {
+  background: rgba(46, 67, 54, 0.08);
+  box-shadow: none;
+  transform: none;
+}
+
+.header-controls .wedding-card.is-active,
+.header-controls .wedding-card[data-wedding="indian"].is-active {
+  background: var(--green);
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.header-controls .wedding-card-body {
+  gap: 0;
+}
+
+.header-controls .wedding-card-title {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.header-controls .wedding-card-sub,
+.header-controls .wedding-card-icon,
+.header-controls .wedding-card::after {
+  display: none;
+}
+
+.header-controls .wedding-card.is-active .wedding-card-title {
+  color: var(--cream);
+}
+
+.header-controls .wedding-card .badge-soon {
+  display: none;
 }
 
 .brand-names {
@@ -2508,7 +2584,38 @@ figure {
 
 @media (max-width: 760px) {
   .header-inner {
-    padding: 14px 20px;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+
+  .header-controls .wedding-switch {
+    gap: 0;
+    padding: 3px;
+  }
+
+  .header-controls .wedding-card {
+    padding: 8px 9px;
+  }
+
+  .header-controls .wedding-card-title {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .lang-switch {
+    gap: 0;
+    padding: 3px;
+  }
+
+  .lang-btn {
+    min-width: 0;
+    padding: 7px 8px;
+    font-size: 9px;
+    letter-spacing: 0.06em;
   }
 
   .brand-names {
