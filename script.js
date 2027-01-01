@@ -180,7 +180,7 @@ const I18N = {
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
             <p>Ab <strong>18 Uhr</strong> laden wir euch im Hotel zum Abendessen und einem gemeinsamen Abendprogramm ein. Wir freuen uns auf einen langen, fröhlichen Abend mit euch!</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+`,
         },
       ],
       arrival: {
@@ -489,7 +489,7 @@ const I18N = {
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
             <p>From <strong>18:00</strong> we invite you to dinner and an evening programme at the hotel. We are looking forward to a long, joyful evening with you!</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+`,
         },
       ],
       arrival: {
