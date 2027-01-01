@@ -833,7 +833,6 @@ function renderStays(d) {
         </div>
         <div class="featured-rates">
           ${rates}
-          <p class="rate-compare">${f.compare}</p>
         </div>
       </section>
 
