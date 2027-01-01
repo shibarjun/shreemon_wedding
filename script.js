@@ -928,7 +928,7 @@ function renderIndian() {
     <div class="indian-body">
       <div class="indian-prose">
         <p>${i.p1}</p>
-        <p class="indian-aside">${i.aside}</p>
+        <p>${i.aside}</p>
         <div class="indian-why">
           <h3>${i.whyTitle}</h3>
           <p>${i.whyText}</p>
