@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" width="600" height="560" role="img" aria-label="Gold cross rising from a pink and gold lotus emblem">
+  <defs>
+    
+    <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5D791" />
+      <stop offset="35%" stop-color="#C99247" />
+      <stop offset="65%" stop-color="#E7C070" />
+      <stop offset="100%" stop-color="#9A6024" />
+    </linearGradient>
+
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B87D36" />
+      <stop offset="45%" stop-color="#F9E0A2" />
+      <stop offset="100%" stop-color="#9B5F20" />
+    </linearGradient>
+
+    
+    <linearGradient id="crossLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0C4" />
+      <stop offset="50%" stop-color="#E7BD6D" />
+      <stop offset="100%" stop-color="#C58B3F" />
+    </linearGradient>
+
+    <linearGradient id="crossDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7752D" />
+      <stop offset="55%" stop-color="#8A4F1A" />
+      <stop offset="100%" stop-color="#5E310D" />
+    </linearGradient>
+
+    <linearGradient id="crossArmTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9A150" />
+      <stop offset="50%" stop-color="#FFEAB2" />
+      <stop offset="100%" stop-color="#D49A48" />
+    </linearGradient>
+
+    <linearGradient id="crossArmBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8F551E" />
+      <stop offset="50%" stop-color="#D69E52" />
+      <stop offset="100%" stop-color="#8A4F1A" />
+    </linearGradient>
+
+    
+    <linearGradient id="petalOuter" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4B29D" />
+      <stop offset="40%" stop-color="#E47B86" />
+      <stop offset="80%" stop-color="#C7476E" />
+      <stop offset="100%" stop-color="#8F264A" />
+    </linearGradient>
+
+    <linearGradient id="petalOuterRight" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F4B29D" />
+      <stop offset="40%" stop-color="#E47B86" />
+      <stop offset="80%" stop-color="#C7476E" />
+      <stop offset="100%" stop-color="#8F264A" />
+    </linearGradient>
+
+    <linearGradient id="petalMid" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#F9C1A7" />
+      <stop offset="55%" stop-color="#EB8E95" />
+      <stop offset="100%" stop-color="#B93B62" />
+    </linearGradient>
+
+    <linearGradient id="petalInner" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#FBD6BA" />
+      <stop offset="55%" stop-color="#F3A6A0" />
+      <stop offset="100%" stop-color="#D46078" />
+    </linearGradient>
+
+    <linearGradient id="petalFront" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#E27A6E" />
+      <stop offset="45%" stop-color="#F5A68E" />
+      <stop offset="100%" stop-color="#FCCEB5" />
+    </linearGradient>
+  </defs>
+
+  
+  <g fill="url(#goldArc)">
+    
+    <path d="M 262,106 A 178,178 0 0,0 124,274 A 181,181 0 0,1 262,106 Z" />
+    
+    <path d="M 338,106 A 178,178 0 0,1 476,274 A 181,181 0 0,0 338,106 Z" />
+    
+    <path d="M 129,288 A 174,174 0 0,0 144,344 A 178,178 0 0,1 129,288 Z" />
+    <path d="M 471,288 A 174,174 0 0,1 456,344 A 178,178 0 0,0 471,288 Z" />
+  </g>
+
+  
+  <g fill="none" stroke="url(#goldArc)" stroke-linecap="round">
+    <path d="M 300,404 C 260,446 186,448 134,404" stroke-width="5.5" />
+    <path d="M 300,404 C 340,446 414,448 466,404" stroke-width="5.5" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3.2" stroke-linejoin="round">
+    
+    <path d="M 300,404 C 254,394 214,334 198,236 C 232,248 272,296 300,404 Z" fill="url(#petalOuter)" />
+    <path d="M 300,404 C 346,394 386,334 402,236 C 368,248 328,296 300,404 Z" fill="url(#petalOuterRight)" />
+  </g>
+
+  
+  <g transform="translate(300, 198)">
+    
+    <path d="M 0,-88 L -11,-70 L -8,-12 L -8,148 L 0,162 Z" fill="url(#crossLight)" />
+    
+    <path d="M 0,-88 L 11,-70 L 8,-12 L 8,148 L 0,162 Z" fill="url(#crossDark)" />
+
+    
+    <path d="M 0,-88 L -21,-70 L -11,-70 Z" fill="#C98E42" />
+    <path d="M 0,-88 L 21,-70 L 11,-70 Z" fill="#6F3C13" />
+
+    
+    <path d="M -92,0 L -74,-19 L -65,-10 L -8,-10 L 0,0 Z" fill="url(#crossArmTop)" />
+    <path d="M -92,0 L -74,19 L -65,10 L -8,10 L 0,0 Z" fill="url(#crossArmBottom)" />
+    
+    <path d="M -92,0 L -74,-19 L -74,19 Z" fill="#C1843B" opacity="0.35" />
+
+    
+    <path d="M 92,0 L 74,-19 L 65,-10 L 8,-10 L 0,0 Z" fill="url(#crossArmTop)" />
+    <path d="M 92,0 L 74,19 L 65,10 L 8,10 L 0,0 Z" fill="url(#crossArmBottom)" />
+    
+    <path d="M 92,0 L 74,-19 L 74,19 Z" fill="#7D4516" opacity="0.35" />
+
+    
+    <line x1="0" y1="-84" x2="0" y2="152" stroke="#FFF6D6" stroke-width="1.2" opacity="0.85" />
+    <line x1="-88" y1="0" x2="88" y2="0" stroke="#FFF6D6" stroke-width="1.2" opacity="0.8" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M 294,394 C 266,356 266,294 294,252 C 296,292 296,348 294,394 Z" fill="url(#petalInner)" />
+    <path d="M 306,394 C 334,356 334,294 306,252 C 304,292 304,348 306,394 Z" fill="url(#petalInner)" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3.2" stroke-linejoin="round">
+    
+    <path d="M 300,404 C 232,440 132,418 70,378 C 122,364 166,310 218,324 C 254,334 282,368 300,404 Z" fill="url(#petalOuter)" />
+    
+    <path d="M 300,404 C 368,440 468,418 530,378 C 478,364 434,310 382,324 C 346,334 318,368 300,404 Z" fill="url(#petalOuterRight)" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3.2" stroke-linejoin="round">
+    
+    <path d="M 300,404 C 224,424 148,370 108,274 C 154,288 198,298 238,326 C 268,348 286,376 300,404 Z" fill="url(#petalOuter)" />
+    
+    <path d="M 300,404 C 376,424 452,370 492,274 C 446,288 402,298 362,326 C 332,348 314,376 300,404 Z" fill="url(#petalOuterRight)" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M 300,404 C 236,386 202,332 204,254 C 242,278 274,328 300,404 Z" fill="url(#petalMid)" />
+    <path d="M 300,404 C 364,386 398,332 396,254 C 358,278 326,328 300,404 Z" fill="url(#petalMid)" />
+  </g>
+
+  
+  <g stroke="url(#goldTrim)" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 300,404 C 258,384 244,334 264,292 C 282,312 296,348 300,404 Z" fill="url(#petalFront)" />
+    
+    <path d="M 300,404 C 342,384 356,334 336,292 C 318,312 304,348 300,404 Z" fill="url(#petalFront)" />
+    
+    <path d="M 300,404 C 280,382 280,352 300,334 C 320,352 320,382 300,404 Z" fill="url(#petalFront)" stroke-width="2.4" />
+  </g>
+
+  
+  <g fill="none" stroke="#FFE4D6" stroke-width="1.4" opacity="0.45" stroke-linecap="round">
+    <path d="M 284,394 C 234,404 168,384 118,368" />
+    <path d="M 316,394 C 366,404 432,384 482,368" />
+    <path d="M 288,388 C 238,370 184,330 148,296" />
+    <path d="M 312,388 C 362,370 416,330 452,296" />
+  </g>
+</svg>

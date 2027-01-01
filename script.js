@@ -13,6 +13,7 @@ const LINKS = {
   alpenstuben: "https://maps.app.goo.gl/t2Z1gzpJwSgxDZij9",
   hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
   giftSheet: "https://docs.google.com/spreadsheets/d/1MYBMXMgauBKYh07H0bYWSL78mVVImMq4N_xgnGe0tqE/edit?usp=sharing",
+  db: "https://www.bahn.de",
 };
 
 const TALLY_FORM_URL = "https://tally.so/r/NqpZV0";
@@ -97,7 +98,7 @@ const I18N = {
       kicker: "5. Juni 2027 · Pfronten & Hohenschwangau",
       title: "Unser Tag mit euch",
       intro:
-        "Vom ersten Treffen an der Auferstehungskirche bis zum Abendessen im Hotel: Hier findet ihr alle Stationen unseres Hochzeitstags. Tippt auf einen Punkt, um mehr zu erfahren.",
+        "Vom ersten Treffen an der Auferstehungskirche bis zum Abendessen im AMERON Neuschwanstein Alpsee Resort &amp; Spa in Hohenschwangau: Hier findet ihr alle Stationen unseres Hochzeitstags. Tippt auf einen Punkt, um mehr zu erfahren.",
       items: [
         {
           id: "meet",
@@ -151,8 +152,8 @@ const I18N = {
           title: "Kaffee & Kuchen",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>Ab <strong>14 Uhr</strong> gibt es Kaffee und Kuchen im Ameron. Zeit zum Ankommen, Anstoßen und Durchatmen.</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+            <p>Ab <strong>14 Uhr</strong> gibt es Kaffee und Kuchen im Ameron. Zeit zum Ankommen, Anstoßen und Durchatmen.</p>`,
+
         },
         {
           id: "castles",
@@ -188,11 +189,13 @@ const I18N = {
         rows: [
           {
             mode: "Flugzeug",
-            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug über Kempten (Allgäu) oder Garmisch-Partenkirchen zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug direkt zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
           },
           {
             mode: "Zug",
-            how: "Zum Bahnhof Pfronten-Ried fahren. Beste Verbindungen: über Kempten (Allgäu) – Umstieg in Kempten, weiter nach Pfronten-Ried – oder über Garmisch-Partenkirchen und Reutte. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Zum Bahnhof Pfronten-Ried fahren. Von dort sind es 15 Minuten zu Fuß. Nutzt die DB Navigator App (Deutsche Bahn) oder die native Navigations-App eures Smartphones zur Routenplanung und Ticketbuchung; Fahrkartenautomaten gibt es in fast allen Bahnhöfen.",
+            link: LINKS.db,
+            linkLabel: "DB-Website",
           },
           {
             mode: "Auto",
@@ -209,19 +212,17 @@ const I18N = {
       kicker: "Unterkünfte",
       title: "Wo ihr schlafen könnt",
       intro:
-        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung.",
+        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung. Sabine Kleinpass (+49 178 2763475) hat bereits Doppelzimmer in Hohenschwangau reserviert; für Familien sind größere Zimmer in Füssen reserviert. Bitte meldet euch bei ihr für die endgültige Buchung und weitere Informationen.",
       featured: {
         badge: "Unser Tipp",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
         location: "Unser Feierort · Hohenschwangau",
         text: "Das Hotel, in dem auch unsere Hochzeitsfeier stattfindet, bietet für unsere Hochzeitsgäste spezielle Tarife an:",
-        rates: [
-          { price: "330 €", label: "pro Zimmer & Nacht zur Einzelnutzung" },
-          { price: "360 €", label: "pro Zimmer & Nacht zur Doppelnutzung" },
-        ],
-        compare:
-          "Zum Vergleich: Der aktuell günstigste im Internet ermittelbare Preis liegt bei <s>444 €</s>.",
-        cta: "Auf Google Maps ansehen",
+         rates: [
+           { price: "330 €", label: "pro Zimmer & Nacht, Einzelbelegung" },
+           { price: "360 €", label: "pro Zimmer & Nacht, Doppelbelegung" },
+         ],
+         cta: "Auf Google Maps ansehen",
         link: LINKS.ameron,
       },
       moreTitle: "Weitere Optionen in der Nähe",
@@ -259,6 +260,11 @@ const I18N = {
           tag: "Ca. 30–40 Autominuten",
           text: "Pfronten ist Simons Heimatort (ca. 30 Autominuten entfernt), Kempten ist Shreetamas Wohnort (ca. 40 Autominuten entfernt). Wer dort günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
         },
+        {
+          name: "Hotels in Kempten",
+          tag: "Mehr Optionen",
+          text: "Noch ein paar Unterkünfte zum Anschauen: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+        },
       ],
       tipLabel: "Unser Rat",
       tip: "Bucht so früh wie möglich – vor allem in Hohenschwangau werden die Plätze sicher nicht für alle reichen. Wer am Abend nicht mehr Auto fahren möchte, ist in Hohenschwangau selbst am besten aufgehoben: Einige Hotels dort sind von unserer Feierlocation fußläufig erreichbar.",
@@ -271,7 +277,7 @@ const I18N = {
       intro:
         "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
       prefsTitle: "Wenn ihr trotzdem etwas schenken möchtet",
-      editButton: "Wunschliste bearbeiten",
+       editButton: "Wunschliste bearbeiten",
       simonLabel: "Für Simon",
       simonText:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
@@ -402,8 +408,8 @@ const I18N = {
     plan: {
       kicker: "5 June 2027 · Pfronten & Hohenschwangau",
       title: "Our day with you",
-      intro:
-        "From the first get-together at the Auferstehungskirche to dinner at the hotel: here is every stop of our wedding day. Tap an item to learn more.",
+        intro:
+          "From the first get-together at the Auferstehungskirche to dinner at the AMERON Neuschwanstein Alpsee Resort &amp; Spa in Hohenschwangau: here is every stop of our wedding day. Tap an item to learn more.",
       items: [
         {
           id: "meet",
@@ -457,8 +463,8 @@ const I18N = {
           title: "Coffee & Cake",
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
-            <p>From <strong>14:00</strong>, coffee and cake will be served at the AMERON. Time to arrive, raise a glass and take a breath.</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+            <p>From <strong>14:00</strong>, coffee and cake will be served at the AMERON. Time to arrive, raise a glass and take a breath.</p>`,
+
         },
         {
           id: "castles",
@@ -494,11 +500,13 @@ const I18N = {
         rows: [
           {
             mode: "Plane",
-            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train via Kempten (Allgäu) or Garmisch-Partenkirchen to Pfronten-Ried station. From there it is a 15-minute walk.",
+            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train directly to Pfronten-Ried station. From there it is a 15-minute walk.",
           },
           {
             mode: "Train",
-            how: "Take the train to Pfronten-Ried station. Best routes: via Kempten (Allgäu) – change in Kempten, continue to Pfronten-Ried – or via Garmisch-Partenkirchen and Reutte. From there it is a 15-minute walk.",
+            how: "Take the train to Pfronten-Ried station. From there it is a 15-minute walk. Use the DB Navigator app (Deutsche Bahn) or your phone's native navigation app to plan the route and purchase tickets; ticket kiosks/ticketing terminals are available at almost all stations.",
+            link: LINKS.db,
+            linkLabel: "DB website",
           },
           {
             mode: "Car",
@@ -515,19 +523,17 @@ const I18N = {
       kicker: "Where to stay",
       title: "A place to rest",
       intro:
-        "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby.",
+         "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby. Sabine Kleinpass (+49 178 2763475) has already reserved double rooms in Hohenschwangau; for families, bigger rooms are reserved in Füssen. Please get in touch with her for final booking and further information.",
       featured: {
         badge: "Our tip",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
         location: "Our venue · Hohenschwangau",
         text: "The hotel where our wedding celebration takes place offers special rates for our wedding guests:",
-        rates: [
-          { price: "330 €", label: "per room & night, single occupancy" },
-          { price: "360 €", label: "per room & night, double occupancy" },
-        ],
-        compare:
-          "For comparison: the cheapest price currently available online is <s>444 €</s>.",
-        cta: "View on Google Maps",
+         rates: [
+           { price: "330 €", label: "per room & night, single occupancy" },
+           { price: "360 €", label: "per room & night, double occupancy" },
+         ],
+         cta: "View on Google Maps",
         link: LINKS.ameron,
       },
       moreTitle: "More options nearby",
@@ -565,6 +571,11 @@ const I18N = {
           tag: "About 30–40 minutes by car",
           text: "Pfronten is Simon's hometown (about 30 minutes by car), and Kempten is where Shreetama lives (about 40 minutes by car). If you find a cheap place there and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
         },
+        {
+          name: "Hotels in Kempten",
+          tag: "More options",
+          text: "A few more places to check: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+        },
       ],
       tipLabel: "Our advice",
       tip: "Book as early as possible – especially in Hohenschwangau, there will certainly not be enough rooms for everyone. If you do not want to drive in the evening, Hohenschwangau itself is the best place to stay: several hotels there are within walking distance of our venue.",
@@ -577,7 +588,7 @@ const I18N = {
       intro:
         "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
       prefsTitle: "If you would still like to give a gift",
-      editButton: "Wunschliste bearbeiten",
+      editButton: "Edit wishlist",
       simonLabel: "For Simon",
       simonText:
         "Even if this may not match Indian tradition: I do not need any kitchen appliances – I already have everything I need, and at my next work-related move the plugs will not fit anyway. I do not need any more clothes either; my three wardrobes are full already. I would much rather receive <em>an experience, a trip or something handmade</em>. And most importantly, I love the surprise – so feel free to be creative!",
