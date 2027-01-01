@@ -189,23 +189,21 @@ const I18N = {
         rows: [
           {
             mode: "Flugzeug",
-            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug direkt zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren und zunächst nach Kempten (Allgäu) reisen. Von dort den Zug nach Pfronten-Ried nehmen; anschließend sind es 15 Minuten zu Fuß.",
           },
           {
             mode: "Zug",
-            how: "Zum Bahnhof Pfronten-Ried fahren. Von dort sind es 15 Minuten zu Fuß. Nutzt die DB Navigator App (Deutsche Bahn) oder die native Navigations-App eures Smartphones zur Routenplanung und Ticketbuchung; Fahrkartenautomaten gibt es in fast allen Bahnhöfen.",
+            how: "Zunächst nach Kempten (Allgäu) und von dort mit dem Zug nach Pfronten-Ried fahren. Vom Bahnhof sind es 15 Minuten zu Fuß. Nutzt die DB Navigator App (Deutsche Bahn) oder die native Navigations-App eures Smartphones zur Routenplanung und Ticketbuchung.",
             link: LINKS.db,
             linkLabel: "DB-Website",
           },
           {
             mode: "Auto",
-            how: "Zur Auferstehungskirche fahren: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            how: "Zur Auferstehungskirche fahren: Rudolf-Wetzer-Straße 7, 87459 Pfronten. Parkmöglichkeiten gibt es an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.",
             link: LINKS.churchRoute,
             linkLabel: "Route planen",
           },
         ],
-        outro:
-          "Parkmöglichkeiten an der Auferstehungskirche: an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.",
       },
     },
     stays: {
@@ -500,23 +498,21 @@ const I18N = {
         rows: [
           {
             mode: "Plane",
-            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train directly to Pfronten-Ried station. From there it is a 15-minute walk.",
+            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing and travel first to Kempten (Allgäu). From there, take the train to Pfronten-Ried; it is then a 15-minute walk.",
           },
           {
             mode: "Train",
-            how: "Take the train to Pfronten-Ried station. From there it is a 15-minute walk. Use the DB Navigator app (Deutsche Bahn) or your phone's native navigation app to plan the route and purchase tickets; ticket kiosks/ticketing terminals are available at almost all stations.",
+            how: "First travel to Kempten (Allgäu), then take the train to Pfronten-Ried. From the station it is a 15-minute walk. Use the DB Navigator app (Deutsche Bahn) or your phone's native navigation app to plan the route and purchase tickets.",
             link: LINKS.db,
             linkLabel: "DB website",
           },
           {
             mode: "Car",
-            how: "Drive to the Auferstehungskirche: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            how: "Drive to the Auferstehungskirche: Rudolf-Wetzer-Straße 7, 87459 Pfronten. Parking is available at the church, at Leonhardsplatz or at Grundschule Pfronten.",
             link: LINKS.churchRoute,
             linkLabel: "Plan route",
           },
         ],
-        outro:
-          "Parking at the Auferstehungskirche: at the church, at Leonhardsplatz or at Grundschule Pfronten.",
       },
     },
     stays: {
@@ -785,7 +781,6 @@ function renderArrival(d) {
           </thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="arrival-outro">${a.outro}</p>
       </div>
     </div>`;
 }
