@@ -991,16 +991,16 @@ function updateWeddingUI() {
   const stampLabel = document.querySelector(".stamp-label[data-i18n='hero.stamp']");
   const figCaption = document.querySelector("figcaption[data-i18n='hero.imageCaption']");
   if (state.wedding === "indian") {
-    if (dateEl) dateEl.textContent = "27. Februar 2028";
+    if (dateEl) dateEl.textContent = state.lang === "de" ? "27. Februar 2028" : "27 February 2028";
     if (placeEl) placeEl.textContent = "Kalkutta";
     if (stampDate) stampDate.innerHTML = "27<span>·</span>02";
-    if (stampLabel) stampLabel.textContent = "Februar · Kalkutta";
-    if (figCaption) figCaption.textContent = "Kalkutta · Indien";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Februar · Kalkutta" : "February · Kolkata";
+    if (figCaption) figCaption.textContent = state.lang === "de" ? "Kalkutta · Indien" : "Kolkata · India";
   } else {
-    if (dateEl) dateEl.textContent = "5. Juni 2027";
+    if (dateEl) dateEl.textContent = state.lang === "de" ? "5. Juni 2027" : "5 June 2027";
     if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
     if (stampDate) stampDate.innerHTML = "05<span>·</span>06";
-    if (stampLabel) stampLabel.textContent = "Juni · Allgäu";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Juni · Allgäu" : "June · Allgäu";
     if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
   }
 }
