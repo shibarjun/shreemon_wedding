@@ -12,6 +12,10 @@ const LINKS = {
   hotelMueller: "https://maps.app.goo.gl/CuyCaUGrnRAGVauP7",
   alpenstuben: "https://maps.app.goo.gl/t2Z1gzpJwSgxDZij9",
   hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
+  schlossblick: "https://www.google.com/maps/search/?api=1&query=Hotel+Garni+Schlossblick+Hohenschwangau",
+  schlossrestaurant: "https://www.google.com/maps/search/?api=1&query=Schlossrestaurant+Neuschwanstein+Hohenschwangau",
+  pensionAlbrecht: "https://www.google.com/maps/search/?api=1&query=Romantik-Pension+Albrecht+Hohenschwangau",
+  schlosskrone: "https://www.google.com/maps/search/?api=1&query=Hotel+Schlosskrone+F%C3%BCssen",
   giftSheet: "https://docs.google.com/spreadsheets/d/1MYBMXMgauBKYh07H0bYWSL78mVVImMq4N_xgnGe0tqE/edit?usp=sharing",
   db: "https://www.bahn.de",
 };
@@ -226,30 +230,65 @@ const I18N = {
            { price: "330 €", label: "pro Zimmer & Nacht, Einzelbelegung" },
            { price: "360 €", label: "pro Zimmer & Nacht, Doppelbelegung" },
          ],
+         rateNote: "(statt aktuell 444 € als günstigster, im Internet ermittelbarer Preis)",
          cta: "Auf Google Maps ansehen",
         link: LINKS.ameron,
       },
-      moreTitle: "Weitere Optionen in der Nähe",
+      moreTitle: "Unterkünfte in der Nähe",
       moreIntro:
-        "Wenn euch das zu teuer ist: Kein Problem, wir verstehen das. Durch die Nähe zu den Königsschlössern gibt es in der Umgebung jede Menge Hotels und Ferienwohnungen, die meist ein etwas niedrigeres Preisniveau haben. Ein richtiges Schnäppchen wird im Juni aber eher nicht drin sein: Unter 120 € pro Zimmer werdet ihr kaum kommen, vermutlich eher 150 € und mehr.",
+        "Wir wissen, dass das AMERON für viele von euch vielleicht etwas zu teuer ist. Keine Sorge, es gibt Alternativen:",
+      bookedTitle: "Von Sabine bereits gebucht",
+      bookedKicker: "Reserviert für euch",
+      bookedIntro: "Sabine – Simons Mama – hat bereits ein paar Unterkünfte in der Nähe gebucht, da diese in der Hochsaison schnell ausgebucht sind. Bitte meldet euch bei ihr, damit sie eure Namen für die Buchungen eintragen kann. Ihr erreicht sie am besten per WhatsApp unter +49 178 2763475.",
+      bookedWarning: "Bitte beachtet, dass möglicherweise nicht genügend Zimmer für alle reserviert sind. Wenn ihr in der Nähe eine andere Unterkunft findet, nutzt oder bucht diese bitte. Vielen Dank!",
+      alternativesKicker: "Weitere Ideen",
+      alternativesIntro: "Weitere Hotels und Übernachtungsmöglichkeiten, die eventuell noch verfügbar sind:",
+      alternativesTitle: "Weitere mögliche Unterkünfte",
       options: [
         {
-          name: "Hotel Müller",
-          tag: "Fußläufig",
-          text: "So lächerlich nah dran, dass ihr gar nicht merken würdet, dass es überhaupt ein anderes Hotel ist. Achtung: Vom 5. auf den 6. Juni ist dort bereits eine andere Gruppe untergebracht – die Zimmerverfügbarkeit ist stark begrenzt, falls überhaupt noch etwas frei ist.",
-          link: LINKS.hotelMueller,
+          name: "Hotel Garni Schlossblick",
+          link: LINKS.schlossblick,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
           linkLabel: "Auf Google Maps ansehen",
+          booked: true,
         },
         {
-          name: "Hotel & Restaurant Alpenstuben",
-          tag: "Fußläufig",
-          text: "Auch nur ein kleines Stück weiter. Ein festes Zimmerkontingent können sie uns nicht zur Verfügung stellen – bitte bucht selbst über die Website des Hotels oder über Booking.com.",
+          name: "Hotel Alpenstuben",
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
           link: LINKS.alpenstuben,
           linkLabel: "Auf Google Maps ansehen",
         },
         {
+          name: "Schlossrestaurant Neuschwanstein",
+          link: LINKS.schlossrestaurant,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
+          name: "Romantik-Pension Albrecht",
+          link: LINKS.pensionAlbrecht,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
+          name: "Schlosskrone Füssen",
+          link: LINKS.schlosskrone,
+          tag: "Füssen",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
           name: "Hotel Sonne",
-          tag: "Füssen · mit dem Auto",
+          tag: "Füssen",
           text: "Gute Wahl, wenn ihr am Abend noch ein Stück mit dem Auto fahren könnt. Auch in anderen Teilen von Schwangau und in der übrigen Umgebung gibt es viele gute Optionen.",
           link: LINKS.hotelSonne,
           linkLabel: "Auf Google Maps ansehen",
@@ -260,14 +299,14 @@ const I18N = {
           text: "Ein paar Ferienwohnungen gibt es ebenfalls in der Nähe. Für nur eine Nacht stehen sie vermutlich eher nicht zur Verfügung – aber vielleicht nutzt ihr die Gelegenheit für ein paar Tage Urlaub in der Umgebung?",
         },
         {
-          name: "Pfronten & Kempten",
-          tag: "Ca. 30–40 Autominuten",
-          text: "Pfronten ist Simons Heimatort (ca. 30 Autominuten entfernt), Kempten ist Shreetamas Wohnort (ca. 40 Autominuten entfernt). Wer dort günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
+          name: "Pfronten",
+          tag: "Ca. 30 Autominuten",
+          text: "Pfronten ist Simons Heimatort. Wer hier günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
         },
         {
-          name: "Hotels in Kempten",
-          tag: "Mehr Optionen",
-          text: "Noch ein paar Unterkünfte zum Anschauen: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+          name: "Kempten",
+          tag: "Ca. 40 Autominuten",
+          text: "Kempten ist Shreetamas Wohnort. Wer hier günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht. Noch ein paar Unterkünfte zum Anschauen: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
         },
       ],
       tipLabel: "Unser Rat",
@@ -535,30 +574,65 @@ const I18N = {
            { price: "330 €", label: "per room & night, single occupancy" },
            { price: "360 €", label: "per room & night, double occupancy" },
          ],
+         rateNote: "(compared with the current lowest price we could find online: 444 €)",
          cta: "View on Google Maps",
         link: LINKS.ameron,
       },
-      moreTitle: "More options nearby",
+      moreTitle: "Places to stay nearby",
       moreIntro:
-        "If that is too expensive for you: no problem, we completely understand. Thanks to the nearby royal castles, there are plenty of hotels and holiday apartments in the area, most of them at somewhat lower prices. A real bargain is unlikely in June, though: you will hardly find anything under 120 € per room, more likely 150 € and more.",
+        "We realise that AMERON may be a bit too expensive for many of you. Don't worry, there are alternatives:",
+      bookedTitle: "Already booked by Sabine",
+      bookedKicker: "Reserved for you",
+      bookedIntro: "Sabine, Simon's mum, has already booked a few nearby places to stay, as they fill up quickly during the high season. Please contact her so she can add your names to the bookings. You can reach her on WhatsApp at +49 178 2763475.",
+      bookedWarning: "Please note that we may not have enough rooms reserved for everyone. If you can find accommodation somewhere else nearby, please use or book it. Thank you!",
+      alternativesKicker: "More ideas",
+      alternativesTitle: "Other possible places to stay",
+      alternativesIntro: "Other hotels and accommodation options that may still be available:",
       options: [
         {
-          name: "Hotel Müller",
-          tag: "Walking distance",
-          text: "So ridiculously close that you would not even notice it is a different hotel! Please note: from 5 to 6 June, another group is already staying there – availability is very limited, if there are any rooms left at all.",
-          link: LINKS.hotelMueller,
+          name: "Hotel Garni Schlossblick",
+          link: LINKS.schlossblick,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
           linkLabel: "View on Google Maps",
+          booked: true,
         },
         {
-          name: "Hotel & Restaurant Alpenstuben",
-          tag: "Walking distance",
-          text: "Only a tiny bit further away, too. They cannot offer us a fixed room allocation – please book directly through the hotel's website or Booking.com.",
+          name: "Hotel Alpenstuben",
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
           link: LINKS.alpenstuben,
           linkLabel: "View on Google Maps",
         },
         {
+          name: "Schlossrestaurant Neuschwanstein",
+          link: LINKS.schlossrestaurant,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
+          name: "Romantik-Pension Albrecht",
+          link: LINKS.pensionAlbrecht,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
+          name: "Schlosskrone Füssen",
+          link: LINKS.schlosskrone,
+          tag: "Füssen",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
           name: "Hotel Sonne",
-          tag: "Füssen · by car",
+          tag: "Füssen",
           text: "A good choice if you are happy to drive a little in the evening. There are also many good options in other parts of Schwangau and the surrounding area.",
           link: LINKS.hotelSonne,
           linkLabel: "View on Google Maps",
@@ -569,14 +643,14 @@ const I18N = {
           text: "There are a few holiday apartments nearby as well. They are usually not available for just one night – but perhaps you would like to use the opportunity for a few days' holiday in the area?",
         },
         {
-          name: "Pfronten & Kempten",
-          tag: "About 30–40 minutes by car",
-          text: "Pfronten is Simon's hometown (about 30 minutes by car), and Kempten is where Shreetama lives (about 40 minutes by car). If you find a cheap place there and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
+          name: "Pfronten",
+          tag: "About 30 minutes by car",
+          text: "Pfronten is Simon's hometown. If you find an affordable place to stay here and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
         },
         {
-          name: "Hotels in Kempten",
-          tag: "More options",
-          text: "A few more places to check: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+          name: "Kempten",
+          tag: "About 40 minutes by car",
+          text: "Kempten is where Shreetama lives. If you find an affordable place to stay here and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though. A few places to check: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
         },
       ],
       tipLabel: "Our advice",
@@ -803,22 +877,24 @@ function renderStays(d) {
           <span class="rate-label">${rate.label}</span>
         </div>`
     )
-    .join("");
+    .join("") + (f.rateNote ? `<p class="rate-compare">${f.rateNote}</p>` : "");
 
-  const options = s.options
+  const renderOptions = (options) => options
     .map((option) => {
       const link = option.link
         ? `<a class="inline-link" href="${option.link}" ${externalAttrs()}>${option.linkLabel}${ICONS.external}${newTabLabel(d)}</a>`
         : "";
       return `
         <article class="stay-card">
-          <div class="stay-card-top"><span class="stay-tag">${option.tag}</span></div>
+          ${option.tag ? `<div class="stay-card-top"><span class="stay-tag">${option.tag}</span></div>` : ""}
           <h4 class="stay-name">${option.name}</h4>
           <p class="stay-text">${option.text}</p>
           ${link}
         </article>`;
     })
     .join("");
+  const bookedOptions = s.options.filter((option) => option.booked);
+  const alternativeOptions = s.options.filter((option) => !option.booked);
 
   return `
     <div class="tab-panel">
@@ -842,14 +918,23 @@ function renderStays(d) {
           <h3>${s.moreTitle}</h3>
           <p>${s.moreIntro}</p>
         </div>
-        <div class="stay-grid">${options}</div>
-        <div class="tip-card">
-          <span class="tip-icon">${ICONS.tip}</span>
-          <div>
-            <p class="card-label">${s.tipLabel}</p>
-            <p>${s.tip}</p>
+        <section class="stay-group stay-group-booked" aria-labelledby="stay-booked-heading">
+          <div class="stay-group-head">
+            <span class="stay-group-kicker">${s.bookedKicker}</span>
+            <h4 id="stay-booked-heading">${s.bookedTitle}</h4>
+            <p>${s.bookedIntro}</p>
+            <p class="stay-booked-warning">${s.bookedWarning}</p>
           </div>
-        </div>
+          <div class="stay-grid">${renderOptions(bookedOptions)}</div>
+        </section>
+        <section class="stay-group stay-group-alternatives" aria-labelledby="stay-alternatives-heading">
+          <div class="stay-group-head">
+            <span class="stay-group-kicker">${s.alternativesKicker}</span>
+            <h4 id="stay-alternatives-heading">${s.alternativesTitle}</h4>
+            <p>${s.alternativesIntro}</p>
+          </div>
+          <div class="stay-grid">${renderOptions(alternativeOptions)}</div>
+        </section>
         <p class="support-line">${s.support}</p>
       </section>
     </div>`;
