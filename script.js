@@ -319,11 +319,12 @@ const I18N = {
       title: "Eure Anwesenheit ist genug",
       intro:
         "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
+      giftPrompt: "...Wenn ihr unbedingt doch etwas schenken möchtet, findet ihr unten eine Liste mit Wünschen und Geschenkideen. Ihr könnt euch entweder ein Geschenk aus dieser Liste aussuchen       oder eure eigenen Ideen hinzufügen!",
       simonPreferences:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht, brauche ich keine Haushaltsgeräte (ich habe schon alle, die ich brauche, und beim in meinem Job unvermeidbaren nächsten Umzug passt der Stecker dann ohnehin nicht mehr) oder noch mehr Kleidung (füllt jetzt schon drei Kleiderschränke). Lieber so etwas wie ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes. Das Wichtigste an Geschenken ist mir sowieso der Überraschungseffekt, also gerne kreativ sein!",
       indianGiftNote:
         "Wer zur indischen Hochzeit kommt, hebt sich bitte sein Geschenk bis dahin auf. Als Teil des (dort ohnehin viel umfangreicheren) Programms gibt es dort nämlich eine einheitliche Geschenke-Übergabe-Zeremonie!",
-      editButton: "Wunschliste bearbeiten",
+      editButton: "Liste bearbeiten",
       simonLabel: "Für Simon",
       simonText:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
@@ -666,12 +667,13 @@ const I18N = {
       title: "Your presence is enough",
       intro:
         "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
+      giftPrompt: "...If you really do want to give a gift, you will find a list of wishes and gift ideas below. You can either choose a gift from this list or add your own ideas!",
       simonPreferences:
         "Although it may not fit Indian tradition, I don't need household appliances (I already have everything I need, and at the next move required by my job, the plug won't fit anyway) or more clothes (my three wardrobes are already full). I'd much rather have an experience, an outing, or something handmade. The most important thing about gifts to me is the element of surprise, so feel free to be creative!",
       indianGiftNote:
         "If you are coming to the Indian wedding, please save your gift for then. As part of the (much more extensive) programme there, there will be a single, coordinated gift-giving ceremony!",
       prefsTitle: "If you would still like to give a gift",
-      editButton: "Edit wishlist",
+      editButton: "Edit list",
       simonLabel: "For Simon",
       simonText:
         "Even if this may not match Indian tradition: I do not need any kitchen appliances – I already have everything I need, and at my next work-related move the plugs will not fit anyway. I do not need any more clothes either; my three wardrobes are full already. I would much rather receive <em>an experience, a trip or something handmade</em>. And most importantly, I love the surprise – so feel free to be creative!",
@@ -953,16 +955,20 @@ function renderGifts(d) {
 
   return `
     <div class="tab-panel">
-      ${sectionHead(g.kicker, g.title, g.intro, "gift")}
-      <blockquote class="gift-preferences"><p><strong>${d === I18N.de ? "Simons Präferenzen:" : "Simon's preferences:"}</strong> ${g.simonPreferences}</p></blockquote>
+      <header class="section-head">
+        <span class="section-kicker"><span class="kicker-icon">${ICONS.gift}</span>${g.kicker}</span>
+        <h2>${g.title}</h2>
+      </header>
+      <p class="gift-intro">${g.intro}</p>
+      <p class="gift-intro">${g.giftPrompt}</p>
       <p class="gift-indian-note">${g.indianGiftNote}</p>
+      <blockquote class="gift-preferences"><p><strong>${d === I18N.de ? "Simons Präferenzen:" : "Simon's preferences:"}</strong> ${g.simonPreferences}</p></blockquote>
 
       <section class="gift-table-section">
-        <p class="gift-table-sub">${g.tableSub}</p>
+        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>${g.editButton}${newTabLabel(d)}</a></p>
         <div class="sheet-embed">
           <iframe class="gift-sheet" src="${SHEET_EMBED}" title="Wishlist" loading="lazy"></iframe>
         </div>
-        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>${g.editButton}${newTabLabel(d)}</a></p>
       </section>
     </div>`;
 }

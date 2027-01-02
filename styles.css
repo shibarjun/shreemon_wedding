@@ -1623,6 +1623,14 @@ figure {
   margin-top: 34px;
 }
 
+.gift-intro {
+  margin: 18px 0;
+}
+
+.gift-indian-note {
+  margin: 18px 0;
+}
+
 .gift-table-sub {
   margin-top: 8px;
   color: var(--muted);
