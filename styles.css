@@ -2756,34 +2756,49 @@ figure {
     font-size: 8px;
   }
 
-  .header-inner:has(.wedding-switch-header:not(.is-folded)) {
-    min-height: 128px;
+  .header-controls .wedding-switch-options {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2px;
   }
 
+  .header-controls .wedding-switch-header,
   .header-controls .wedding-switch-header:not(.is-folded) {
-    left: 16px;
-    top: auto;
-    width: calc(100vw - 32px);
-    max-width: calc(100vw - 32px);
+    position: static;
+    width: auto;
+    max-width: 100%;
+    padding: 3px;
     transform: none;
   }
 
+  .header-controls .wedding-switch-header .wedding-switch-options,
   .header-controls .wedding-switch-header:not(.is-folded) .wedding-switch-options {
-    flex-direction: column;
-    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
   }
 
+  .header-controls .wedding-switch-header .wedding-card,
   .header-controls .wedding-switch-header:not(.is-folded) .wedding-card {
-    width: 100%;
-    padding: 10px 12px;
+    width: auto;
+    padding: 7px 7px;
   }
 
   .header-controls .wedding-switch-header:not(.is-folded) .wedding-card-title {
-    font-size: 17px;
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .header-controls .wedding-switch-header:not(.is-folded) .wedding-card-sub {
-    white-space: normal;
+    display: none;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-card-icon,
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-card .badge-soon {
+    display: none;
   }
 
   .header-controls .wedding-card-title {

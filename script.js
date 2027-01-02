@@ -1169,11 +1169,15 @@ document.addEventListener("click", (event) => {
 
 const header = document.querySelector(".site-header");
 const headerWeddingSwitch = document.querySelector(".wedding-switch-header");
+const mobileHeader = window.matchMedia("(max-width: 760px)");
 function onScroll() {
   if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-  if (headerWeddingSwitch) headerWeddingSwitch.classList.toggle("is-folded", window.scrollY > 8);
+  if (headerWeddingSwitch) {
+    headerWeddingSwitch.classList.toggle("is-folded", mobileHeader.matches || window.scrollY > 8);
+  }
 }
 window.addEventListener("scroll", onScroll, { passive: true });
+mobileHeader.addEventListener("change", onScroll);
 onScroll();
 
 
