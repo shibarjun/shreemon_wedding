@@ -101,7 +101,7 @@ const I18N = {
       plan: "Plan",
       arrival: "Anreise",
       stays: "Unterkunft",
-      gifts: "Wunschliste",
+      gifts: "Geschenke",
       rsvp: "Formular",
     },
     plan: {
@@ -319,8 +319,11 @@ const I18N = {
       title: "Eure Anwesenheit ist genug",
       intro:
         "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
-      prefsTitle: "Wenn ihr trotzdem etwas schenken möchtet",
-       editButton: "Wunschliste bearbeiten",
+      simonPreferences:
+        "Auch wenn das vielleicht nicht der indischen Tradition entspricht, brauche ich keine Haushaltsgeräte (ich habe schon alle, die ich brauche, und beim in meinem Job unvermeidbaren nächsten Umzug passt der Stecker dann ohnehin nicht mehr) oder noch mehr Kleidung (füllt jetzt schon drei Kleiderschränke). Lieber so etwas wie ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes. Das Wichtigste an Geschenken ist mir sowieso der Überraschungseffekt, also gerne kreativ sein!",
+      indianGiftNote:
+        "Wer zur indischen Hochzeit kommt, hebt sich bitte sein Geschenk bis dahin auf. Als Teil des (dort ohnehin viel umfangreicheren) Programms gibt es dort nämlich eine einheitliche Geschenke-Übergabe-Zeremonie!",
+      editButton: "Wunschliste bearbeiten",
       simonLabel: "Für Simon",
       simonText:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
@@ -663,6 +666,10 @@ const I18N = {
       title: "Your presence is enough",
       intro:
         "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
+      simonPreferences:
+        "Although it may not fit Indian tradition, I don't need household appliances (I already have everything I need, and at the next move required by my job, the plug won't fit anyway) or more clothes (my three wardrobes are already full). I'd much rather have an experience, an outing, or something handmade. The most important thing about gifts to me is the element of surprise, so feel free to be creative!",
+      indianGiftNote:
+        "If you are coming to the Indian wedding, please save your gift for then. As part of the (much more extensive) programme there, there will be a single, coordinated gift-giving ceremony!",
       prefsTitle: "If you would still like to give a gift",
       editButton: "Edit wishlist",
       simonLabel: "For Simon",
@@ -947,6 +954,8 @@ function renderGifts(d) {
   return `
     <div class="tab-panel">
       ${sectionHead(g.kicker, g.title, g.intro, "gift")}
+      <blockquote class="gift-preferences"><p><strong>${d === I18N.de ? "Simons Präferenzen:" : "Simon's preferences:"}</strong> ${g.simonPreferences}</p></blockquote>
+      <p class="gift-indian-note">${g.indianGiftNote}</p>
 
       <section class="gift-table-section">
         <p class="gift-table-sub">${g.tableSub}</p>
