@@ -81,7 +81,7 @@ const I18N = {
       cta2: "Mehr entdecken",
       imageAlt: "Stiller Alpsee mit Schloss Hohenschwangau im Morgenlicht",
       imageCaption: "Hohenschwangau · Allgäu",
-      stamp: "Juni · Allgäu",
+      stamp: "Allgäu",
     },
     switch: {
       kicker: "Unsere Feiern",
@@ -390,7 +390,7 @@ const I18N = {
       cta2: "Explore more",
       imageAlt: "Quiet Lake Alpsee with Hohenschwangau Castle in the morning light",
       imageCaption: "Hohenschwangau · Allgäu",
-      stamp: "June · Allgäu",
+      stamp: "Allgäu",
     },
     switch: {
       kicker: "Our celebrations",
@@ -993,20 +993,26 @@ function updateWeddingUI() {
   if (heroImg) heroImg.src = state.wedding === "indian" ? "assets/hero-indian.jpg" : "assets/hero-german.jpg";
   const dateEl = document.querySelector(".hero-meta dd[data-i18n='hero.date']");
   const placeEl = document.querySelector(".hero-meta dd[data-i18n='hero.place']");
-  const stampDate = document.querySelector(".stamp-date");
+  const stampDay = document.querySelector(".stamp-day");
+  const stampMonth = document.querySelector(".stamp-month");
+  const stampYear = document.querySelector(".stamp-year");
   const stampLabel = document.querySelector(".stamp-label[data-i18n='hero.stamp']");
   const figCaption = document.querySelector("figcaption[data-i18n='hero.imageCaption']");
   if (state.wedding === "indian") {
     if (dateEl) dateEl.textContent = state.lang === "de" ? "27. Februar 2028" : "27 February 2028";
     if (placeEl) placeEl.textContent = "Kalkutta";
-    if (stampDate) stampDate.innerHTML = "27<span>·</span>02";
-    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Februar · Kalkutta" : "February · Kolkata";
+    if (stampDay) stampDay.textContent = "27";
+    if (stampMonth) stampMonth.textContent = "02";
+    if (stampYear) stampYear.textContent = "2028";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Kalkutta" : "Kolkata";
     if (figCaption) figCaption.textContent = state.lang === "de" ? "Kalkutta · Indien" : "Kolkata · India";
   } else {
     if (dateEl) dateEl.textContent = state.lang === "de" ? "5. Juni 2027" : "5 June 2027";
     if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
-    if (stampDate) stampDate.innerHTML = "05<span>·</span>06";
-    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Juni · Allgäu" : "June · Allgäu";
+    if (stampDay) stampDay.textContent = "05";
+    if (stampMonth) stampMonth.textContent = "06";
+    if (stampYear) stampYear.textContent = "2027";
+    if (stampLabel) stampLabel.textContent = "Allgäu";
     if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
   }
 }

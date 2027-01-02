@@ -858,9 +858,13 @@ figure {
 }
 
 .stamp-date {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
+  column-gap: 3px;
+  row-gap: 2px;
+  max-width: 100%;
   font-family: var(--font-display);
   font-size: 35px;
   font-weight: 500;
@@ -869,10 +873,20 @@ figure {
   color: var(--green);
 }
 
-.stamp-date span {
+.stamp-separator {
   margin-top: -3px;
   font-size: 0.62em;
   color: var(--gold);
+}
+
+.stamp-year {
+  flex: 0 0 100%;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-align: center;
 }
 
 .stamp-label {
