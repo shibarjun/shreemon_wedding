@@ -387,12 +387,6 @@ const I18N = {
       constructionTitle: "Weitere Infos folgen",
       constructionText:
         "Programm, Unterkünfte und Anreise geben wir rechtzeitig bekannt. Schaut bald wieder vorbei – wir freuen uns sehr auf euch!",
-      constructionList: [
-        { label: "Datum & Ort", status: "Steht fest" },
-        { label: "Programm", status: "In Planung" },
-        { label: "Unterkünfte", status: "Folgt" },
-        { label: "Anreise", status: "Folgt" },
-      ],
       constructionFoot: "Bis dahin: Save the Date!",
     },
     footer: {
@@ -737,12 +731,6 @@ const I18N = {
       constructionTitle: "More details to follow",
       constructionText:
         "We will announce the programme, accommodation and travel details in time. Check back soon – we are very much looking forward to seeing you!",
-      constructionList: [
-        { label: "Date & place", status: "Confirmed" },
-        { label: "Programme", status: "In planning" },
-        { label: "Accommodation", status: "To follow" },
-        { label: "Travel", status: "To follow" },
-      ],
       constructionFoot: "Until then: save the date!",
     },
     footer: {
@@ -1011,13 +999,6 @@ function renderIndian() {
     .map((fact) => `<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`)
     .join("");
 
-  const constructionList = i.constructionList
-    .map(
-      (item) =>
-        `<li><span>${item.label}</span><em>${item.status}</em></li>`
-    )
-    .join("");
-
   indianPanel.innerHTML = `
     <div class="indian-top">
       <div class="indian-copy">
@@ -1040,7 +1021,6 @@ function renderIndian() {
         <span class="construction-badge">${i.constructionBadge}</span>
         <h3>${i.constructionTitle}</h3>
         <p>${i.constructionText}</p>
-        <ul class="construction-list">${constructionList}</ul>
         <p class="construction-foot">${i.constructionFoot}</p>
       </aside>
     </div>`;

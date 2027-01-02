@@ -2546,48 +2546,6 @@ figure {
   color: rgba(251, 246, 236, 0.82);
 }
 
-.construction-list {
-  display: grid;
-  gap: 0;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid rgba(251, 246, 236, 0.16);
-}
-
-.construction-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(251, 246, 236, 0.14);
-  font-size: 13.5px;
-  letter-spacing: 0.02em;
-  color: rgba(251, 246, 236, 0.92);
-}
-
-.construction-list li span {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.construction-list li span::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #e8b25f;
-}
-
-.construction-list li em {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-style: italic;
-  color: #f0d6ad;
-}
-
 .construction-foot {
   margin-top: 18px;
   font-family: var(--font-display);
