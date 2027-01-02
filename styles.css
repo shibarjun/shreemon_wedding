@@ -241,6 +241,12 @@ figure {
   box-shadow: none;
 }
 
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card.is-active,
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card[data-wedding="indian"].is-active {
+  background: var(--green);
+  color: var(--cream);
+}
+
 .header-controls .wedding-card-body {
   gap: 0;
 }
@@ -266,6 +272,133 @@ figure {
 
 .header-controls .wedding-card .badge-soon {
   display: none;
+}
+
+.header-controls .wedding-switch-header {
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 150px);
+  padding: 4px;
+  overflow: visible;
+  transition: max-width 0.55s var(--ease), padding 0.45s var(--ease), border-radius 0.45s var(--ease), background 0.35s ease;
+}
+
+.header-controls .wedding-switch-options {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.header-controls .wedding-switch-header .wedding-card {
+  transition: padding 0.45s var(--ease), background 0.35s ease, color 0.35s ease, border-radius 0.45s var(--ease);
+}
+
+.header-controls .wedding-switch-header.is-folded .wedding-card {
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.header-controls .wedding-switch-header.is-folded .wedding-card.is-active,
+.header-controls .wedding-switch-header.is-folded .wedding-card[data-wedding="indian"].is-active {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.header-controls .wedding-switch-header.is-folded .wedding-card-sub,
+.header-controls .wedding-switch-header.is-folded .wedding-card-icon,
+.header-controls .wedding-switch-header.is-folded .badge-soon {
+  display: none;
+}
+
+.header-controls .wedding-switch-header.is-folded .wedding-card-title {
+  font-size: 10px;
+}
+
+.header-inner:has(.wedding-switch-header:not(.is-folded)) {
+  min-height: 110px;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) {
+  top: 50%;
+  width: max-content;
+  max-width: min(760px, calc(100vw - 150px));
+  border-radius: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-switch-options {
+  align-items: stretch;
+  gap: 8px;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card {
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(252, 249, 243, 0.72);
+  color: var(--ink);
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card.is-active {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--cream);
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card[data-wedding="indian"].is-active {
+  border-color: var(--terracotta);
+  background: linear-gradient(135deg, #8a4030 0%, #6c2f22 100%);
+  color: var(--cream);
+}
+
+.header-controls .wedding-switch-header.is-folded .wedding-card[data-wedding="indian"].is-active {
+  background: linear-gradient(135deg, #8a4030 0%, #6c2f22 100%);
+  color: var(--cream);
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card-body {
+  gap: 4px;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card-sub {
+  display: block;
+  font-size: 8px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card-icon {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-card .badge-soon {
+  display: inline-flex;
+  align-self: center;
+  font-size: 8px;
+  padding: 6px 8px;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-switch-fold {
+  right: 5px;
+  top: 7px;
+  transform: none;
+}
+
+.header-controls .wedding-switch-header:not(.is-folded) .wedding-switch-fold svg {
+  transform: rotate(180deg);
 }
 
 .brand-names {
@@ -2597,8 +2730,46 @@ figure {
     padding: 3px;
   }
 
-  .header-controls .wedding-card {
-    padding: 8px 9px;
+  .header-controls .wedding-switch-header {
+    max-width: calc(100vw - 116px);
+  }
+
+  .header-controls .wedding-switch-header .wedding-card {
+    padding: 7px 7px;
+  }
+
+  .header-controls .wedding-switch-header .wedding-card-title {
+    font-size: 8px;
+  }
+
+  .header-inner:has(.wedding-switch-header:not(.is-folded)) {
+    min-height: 128px;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) {
+    left: 16px;
+    top: auto;
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+    transform: none;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-switch-options {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-card {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-card-title {
+    font-size: 17px;
+  }
+
+  .header-controls .wedding-switch-header:not(.is-folded) .wedding-card-sub {
+    white-space: normal;
   }
 
   .header-controls .wedding-card-title {

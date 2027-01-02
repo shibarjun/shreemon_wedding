@@ -1162,11 +1162,13 @@ document.addEventListener("click", (event) => {
 });
 
 const header = document.querySelector(".site-header");
+const headerWeddingSwitch = document.querySelector(".wedding-switch-header");
 function onScroll() {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 8);
+  if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  if (headerWeddingSwitch) headerWeddingSwitch.classList.toggle("is-folded", window.scrollY > 8);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 
 /* ---------- Hero background slideshow ---------- */

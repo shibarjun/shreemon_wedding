@@ -19,23 +19,15 @@
         <img class="brand-mark" src="assets/logo.svg" alt="shreemon" width="40" height="40" />
       </a>
       <div class="header-controls">
-        <div class="wedding-switch" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
-          <button type="button" class="wedding-card is-active" role="tab" id="wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
-            <span class="wedding-card-body">
-              <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
-              <span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span>
-            </span>
-            <span class="wedding-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </button>
-          <button type="button" class="wedding-card" role="tab" id="wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
-            <span class="wedding-card-body">
-              <span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span>
-              <span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span>
-            </span>
-            <span class="badge-soon" data-i18n="common.soon">Bald verfügbar</span>
-          </button>
+        <div class="wedding-switch wedding-switch-header" data-foldable-switch>
+          <div class="wedding-switch-options" id="header-wedding-options" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
+            <button type="button" class="wedding-card is-active" role="tab" id="header-wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
+              <span class="wedding-card-body"><span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span><span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span></span>
+            </button>
+            <button type="button" class="wedding-card" role="tab" id="header-wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
+              <span class="wedding-card-body"><span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span><span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span></span>
+            </button>
+          </div>
         </div>
         <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Sprache wählen">
           <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">Deutsch</button>
@@ -80,30 +72,6 @@
         </div>
         <figcaption data-i18n="hero.imageCaption">Hohenschwangau · Allgäu</figcaption>
       </figure>
-    </section>
-
-    <section class="wedding-switch-section section-deco" id="wedding" aria-labelledby="wedding-switch-title">
-      <div class="switch-heading">
-        <p class="section-kicker" data-i18n="switch.kicker"><span class="kicker-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.41 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.59 8-8 8Zm0-14c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6Z"/><path d="M12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z"/></svg></span></p>
-      </div>
-      <div class="wedding-switch" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
-        <button type="button" class="wedding-card is-active" role="tab" id="wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
-          <span class="wedding-card-body">
-            <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
-            <span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span>
-          </span>
-          <span class="wedding-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </button>
-        <button type="button" class="wedding-card" role="tab" id="wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
-          <span class="wedding-card-body">
-            <span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span>
-            <span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span>
-          </span>
-          <span class="badge-soon" data-i18n="common.soon">Bald verfügbar</span>
-        </button>
-      </div>
     </section>
 
     <section class="content-shell section-deco" id="content" aria-live="off">
