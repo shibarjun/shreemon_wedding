@@ -1963,6 +1963,11 @@ figure {
   line-height: 1.7;
 }
 
+.accordion-body .tour-warning {
+  color: #c2671a;
+  font-weight: 600;
+}
+
 .stay-group-head .stay-booked-warning {
   color: #a13b32;
   font-weight: 600;

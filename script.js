@@ -136,11 +136,11 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Trauung",
-          subtitle: "Leonhardskirche",
+          subtitle: "Kirche St. Leonhard",
           body: `
-            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>
+            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der Kirche St. Leonhard. Sie ist nur einen 5-minütigen Spaziergang entfernt.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
-          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
+          <div class="map-caption">Kirche St. Leonhard · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -151,7 +151,7 @@ const I18N = {
             <p>Nach der Trauung fahren wir gemeinsam zum <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, wo wir den restlichen Tag mit euch verbringen.</p>
             <div class="note">
               ${ICONS.pin}
-              <div><strong>Parken am Ameron</strong>Die Parkgebühren am Ameron geben wir noch rechtzeitig bekannt.</div>
+              <div><strong>Parken am Ameron</strong>Direkt am Hotel ist leider kein Parken möglich. Da die Schlösser in unmittelbarer Nähe liegen, gibt es aber genügend Parkplätze. Mehr Informationen zu Parkplätzen und Gebühren findet ihr unter <a href="https://www.hohenschwangau.de/besucherinformation/parken-ortsplan" target="_blank" rel="noopener noreferrer">hohenschwangau.de</a>.</div>
             </div>
             ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
           <div class="map-caption">AMERON · Hohenschwangau</div>`,
@@ -171,7 +171,8 @@ const I18N = {
           title: "Schlossführungen – optional",
           subtitle: "Hohenschwangau oder Neuschwanstein",
           body: `
-            <p>Wer möchte, kann um <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen. Die Führungen finden nach Möglichkeit statt.</p>
+            <p>Wer möchte, kann um ungefähr <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen.</p>
+            <p class="tour-warning">Da die Schlösserverwaltung die Öffnungszeiten und Preise für 2027 noch nicht festgelegt hat, können wir noch nicht garantieren, dass wir wirklich eine Tour machen können und wann diese beginnt.</p>
             <p>Eine entspannte Alternative: ein wunderschöner Spaziergang um den Alpsee, bei dem ihr die Schlösser aus der Ferne bewundern könnt.</p>
             ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
             ${mapEmbed("Neuschwanstein Schloss")}
@@ -484,11 +485,11 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Wedding Ceremony",
-          subtitle: "Leonhardskirche",
+          subtitle: "St. Leonhard's Church",
           body: `
-            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>
+            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at St. Leonhard's Church. It is only a 5-minute walk away.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
-          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
+          <div class="map-caption">St. Leonhard's Church · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -499,7 +500,7 @@ const I18N = {
             <p>After the ceremony, we will all drive to the <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, where we will spend the rest of the day with you.</p>
             <div class="note">
               ${ICONS.pin}
-              <div><strong>Parking at the AMERON</strong>We will let you know the parking fees at the AMERON in time.</div>
+              <div><strong>Parking at the AMERON</strong>Parking directly at the hotel will not be possible. However, there is plenty of parking nearby, as the castles are close by. More information on parking spaces and fees can be found at <a href="https://www.hohenschwangau.de/besucherinformation/parken-ortsplan" target="_blank" rel="noopener noreferrer">hohenschwangau.de</a>.</div>
             </div>
             ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
           <div class="map-caption">AMERON · Hohenschwangau</div>`,
@@ -519,7 +520,8 @@ const I18N = {
           title: "Castle tours – optional",
           subtitle: "Hohenschwangau or Neuschwanstein",
           body: `
-            <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at <strong>16:00</strong>. The tours will take place where possible.</p>
+            <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at roughly <strong>16:00</strong>.</p>
+            <p class="tour-warning">Since the castle administration has not yet set the opening hours and prices for 2027, we cannot yet guarantee that we will actually be able to go on a tour or when it will start.</p>
             <p>A relaxed alternative: a beautiful walk around the Alpsee, with views of the castles from afar.</p>
             ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
             ${mapEmbed("Neuschwanstein Schloss")}
