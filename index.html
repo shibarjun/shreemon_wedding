@@ -18,10 +18,30 @@
       <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Simon und Shreetama – zum Seitenanfang">
         <img class="brand-mark" src="assets/logo.svg" alt="shreemon" width="40" height="40" />
       </a>
-      <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Sprache wählen">
-        <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">Deutsch</button>
-        <span class="lang-divider" aria-hidden="true"></span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">English</button>
+      <div class="header-controls">
+        <div class="wedding-switch" role="tablist" data-i18n-aria="switch.aria" aria-label="Hochzeit auswählen">
+          <button type="button" class="wedding-card is-active" role="tab" id="wedding-tab-german" aria-selected="true" aria-controls="germanPanel" tabindex="0" data-wedding="german">
+            <span class="wedding-card-body">
+              <span class="wedding-card-title" data-i18n="switch.german">Deutsche Hochzeit</span>
+              <span class="wedding-card-sub" data-i18n="switch.germanSub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span>
+            </span>
+            <span class="wedding-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+          <button type="button" class="wedding-card" role="tab" id="wedding-tab-indian" aria-selected="false" aria-controls="indianPanel" tabindex="-1" data-wedding="indian">
+            <span class="wedding-card-body">
+              <span class="wedding-card-title" data-i18n="switch.indian">Indische Hochzeit</span>
+              <span class="wedding-card-sub" data-i18n="switch.indianSub">27. Februar 2028 · Kalkutta</span>
+            </span>
+            <span class="badge-soon" data-i18n="common.soon">Bald verfügbar</span>
+          </button>
+        </div>
+        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Sprache wählen">
+          <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true" lang="de">Deutsch</button>
+          <span class="lang-divider" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">English</button>
+        </div>
       </div>
     </div>
   </header>

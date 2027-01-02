@@ -16,16 +16,22 @@ const LINKS = {
   db: "https://www.bahn.de",
 };
 
-const TALLY_FORM_URL = "https://tally.so/r/NqpZV0";
+const TALLY_FORM_URLS = {
+  de: "https://tally.so/r/NqpZV0",
+  en: "https://tally.so/r/vX4Jlv",
+};
+
+const getTallyFormUrl = () => TALLY_FORM_URLS[state.lang];
 
 const WISHLIST_API = "https://script.google.com/macros/s/AKfycbzf0JypbJsk-zO4VzFKZ87p3hzvnDo5Tr3RzpWbPS5Nj8wDSo7e_yqQnB0KrheKlb1H4A/exec"; // paste your Apps Script Web App URL here
 
 const tallyEmbed = () => {
-  if (!TALLY_FORM_URL || TALLY_FORM_URL.includes("REPLACE_WITH")) {
+  const formUrl = getTallyFormUrl();
+  if (!formUrl || formUrl.includes("REPLACE_WITH")) {
     return `<div class="tally-placeholder"><strong>RSVP-Formular folgt.</strong> Die Tally-Umleitung wird bald eingebunden.</div>`;
   }
-  return `<iframe class="tally-frame" src="${TALLY_FORM_URL}" title="RSVP-Formular" loading="lazy" allowfullscreen></iframe>
-    <p class="tally-hint">Das Formular wird direkt hier ausgefüllt. Alternativ kannst du es <a href="${TALLY_FORM_URL}" target="_blank" rel="noopener">in einem neuen Tab</a> öffnen.</p>`;
+  return `<iframe class="tally-frame" src="${formUrl}" title="RSVP-Formular" loading="lazy" allowfullscreen></iframe>
+    <p class="tally-hint">Das Formular wird direkt hier ausgefüllt. Alternativ kannst du es <a href="${formUrl}" target="_blank" rel="noopener">in einem neuen Tab</a> öffnen.</p>`;
 };
 
 const mapEmbed = (query) =>
@@ -90,7 +96,7 @@ const I18N = {
       aria: "Bereiche der deutschen Hochzeit",
       plan: "Plan",
       arrival: "Anreise",
-      stays: "Booking",
+      stays: "Unterkunft",
       gifts: "Wunschliste",
       rsvp: "Formular",
     },
@@ -174,7 +180,7 @@ const I18N = {
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
             <p>Ab <strong>18 Uhr</strong> laden wir euch im Hotel zum Abendessen und einem gemeinsamen Abendprogramm ein. Wir freuen uns auf einen langen, fröhlichen Abend mit euch!</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+`,
         },
       ],
       arrival: {
@@ -189,23 +195,21 @@ const I18N = {
         rows: [
           {
             mode: "Flugzeug",
-            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren, dann mit dem Zug direkt zum Bahnhof Pfronten-Ried. Von dort sind es 15 Minuten zu Fuß.",
+            how: "Am Flughafen München (MUC) landen. Mit der S1 oder S8 zum Münchner Hbf oder München-Pasing fahren und zunächst nach Kempten (Allgäu) reisen. Von dort den Zug nach Pfronten-Ried nehmen; anschließend sind es 15 Minuten zu Fuß.",
           },
           {
             mode: "Zug",
-            how: "Zum Bahnhof Pfronten-Ried fahren. Von dort sind es 15 Minuten zu Fuß. Nutzt die DB Navigator App (Deutsche Bahn) oder die native Navigations-App eures Smartphones zur Routenplanung und Ticketbuchung; Fahrkartenautomaten gibt es in fast allen Bahnhöfen.",
+            how: "Zunächst nach Kempten (Allgäu) und von dort mit dem Zug nach Pfronten-Ried fahren. Vom Bahnhof sind es 15 Minuten zu Fuß. Nutzt die DB Navigator App (Deutsche Bahn) oder die native Navigations-App eures Smartphones zur Routenplanung und Ticketbuchung.",
             link: LINKS.db,
             linkLabel: "DB-Website",
           },
           {
             mode: "Auto",
-            how: "Zur Auferstehungskirche fahren: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            how: "Zur Auferstehungskirche fahren: Rudolf-Wetzer-Straße 7, 87459 Pfronten. Parkmöglichkeiten gibt es an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.",
             link: LINKS.churchRoute,
             linkLabel: "Route planen",
           },
         ],
-        outro:
-          "Parkmöglichkeiten an der Auferstehungskirche: an der Kirche, am Leonhardsplatz oder an der Grundschule Pfronten.",
       },
     },
     stays: {
@@ -401,7 +405,7 @@ const I18N = {
       aria: "Sections of the German wedding",
       plan: "Plan",
       arrival: "Getting there",
-      stays: "Bookings",
+      stays: "Accomodation",
       gifts: "Wish list",
       rsvp: "Form",
     },
@@ -485,7 +489,7 @@ const I18N = {
           subtitle: "Ameron Hotel Hohenschwangau",
           body: `
             <p>From <strong>18:00</strong> we invite you to dinner and an evening programme at the hotel. We are looking forward to a long, joyful evening with you!</p>
-            ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}`,
+`,
         },
       ],
       arrival: {
@@ -500,23 +504,21 @@ const I18N = {
         rows: [
           {
             mode: "Plane",
-            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing, then take a train directly to Pfronten-Ried station. From there it is a 15-minute walk.",
+            how: "Land at Munich Airport (MUC). Take the S1 or S8 to München Hbf or München-Pasing and travel first to Kempten (Allgäu). From there, take the train to Pfronten-Ried; it is then a 15-minute walk.",
           },
           {
             mode: "Train",
-            how: "Take the train to Pfronten-Ried station. From there it is a 15-minute walk. Use the DB Navigator app (Deutsche Bahn) or your phone's native navigation app to plan the route and purchase tickets; ticket kiosks/ticketing terminals are available at almost all stations.",
+            how: "First travel to Kempten (Allgäu), then take the train to Pfronten-Ried. From the station it is a 15-minute walk. Use the DB Navigator app (Deutsche Bahn) or your phone's native navigation app to plan the route and purchase tickets.",
             link: LINKS.db,
             linkLabel: "DB website",
           },
           {
             mode: "Car",
-            how: "Drive to the Auferstehungskirche: Rudolf-Wetzer-Straße 7, 87459 Pfronten.",
+            how: "Drive to the Auferstehungskirche: Rudolf-Wetzer-Straße 7, 87459 Pfronten. Parking is available at the church, at Leonhardsplatz or at Grundschule Pfronten.",
             link: LINKS.churchRoute,
             linkLabel: "Plan route",
           },
         ],
-        outro:
-          "Parking at the Auferstehungskirche: at the church, at Leonhardsplatz or at Grundschule Pfronten.",
       },
     },
     stays: {
@@ -785,7 +787,6 @@ function renderArrival(d) {
           </thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="arrival-outro">${a.outro}</p>
       </div>
     </div>`;
 }
@@ -833,7 +834,6 @@ function renderStays(d) {
         </div>
         <div class="featured-rates">
           ${rates}
-          <p class="rate-compare">${f.compare}</p>
         </div>
       </section>
 
@@ -928,7 +928,7 @@ function renderIndian() {
     <div class="indian-body">
       <div class="indian-prose">
         <p>${i.p1}</p>
-        <p class="indian-aside">${i.aside}</p>
+        <p>${i.aside}</p>
         <div class="indian-why">
           <h3>${i.whyTitle}</h3>
           <p>${i.whyText}</p>
@@ -997,16 +997,16 @@ function updateWeddingUI() {
   const stampLabel = document.querySelector(".stamp-label[data-i18n='hero.stamp']");
   const figCaption = document.querySelector("figcaption[data-i18n='hero.imageCaption']");
   if (state.wedding === "indian") {
-    if (dateEl) dateEl.textContent = "27. Februar 2028";
+    if (dateEl) dateEl.textContent = state.lang === "de" ? "27. Februar 2028" : "27 February 2028";
     if (placeEl) placeEl.textContent = "Kalkutta";
     if (stampDate) stampDate.innerHTML = "27<span>·</span>02";
-    if (stampLabel) stampLabel.textContent = "Februar · Kalkutta";
-    if (figCaption) figCaption.textContent = "Kalkutta · Indien";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Februar · Kalkutta" : "February · Kolkata";
+    if (figCaption) figCaption.textContent = state.lang === "de" ? "Kalkutta · Indien" : "Kolkata · India";
   } else {
-    if (dateEl) dateEl.textContent = "5. Juni 2027";
+    if (dateEl) dateEl.textContent = state.lang === "de" ? "5. Juni 2027" : "5 June 2027";
     if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
     if (stampDate) stampDate.innerHTML = "05<span>·</span>06";
-    if (stampLabel) stampLabel.textContent = "Juni · Allgäu";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Juni · Allgäu" : "June · Allgäu";
     if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
   }
 }
@@ -1155,8 +1155,9 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-tally-submit]");
   if (!btn) return;
-  if (TALLY_FORM_URL && !TALLY_FORM_URL.includes("REPLACE_WITH")) {
-    window.open(TALLY_FORM_URL, "_blank", "noopener");
+  const formUrl = getTallyFormUrl();
+  if (formUrl && !formUrl.includes("REPLACE_WITH")) {
+    window.open(formUrl, "_blank", "noopener");
   }
 });
 
