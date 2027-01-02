@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>Wedding switch · UI test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #243028;
+      --green: #2e4336;
+      --cream: #fbf6ec;
+      --line: rgba(36, 48, 40, .14);
+      --ease: cubic-bezier(.22, .7, .25, 1);
+      font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f5f0e6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: radial-gradient(ellipse at 15% 10%, #e3e9dd 0, transparent 42%), radial-gradient(ellipse at 90% 90%, #eadbca 0, transparent 40%), #f5f0e6;
+    }
+
+    .demo { width: min(100%, 850px); }
+    .eyebrow {
+      margin: 0 0 14px 2px;
+      color: #778076;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .switch {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      transition: grid-template-columns .65s var(--ease), gap .55s var(--ease), padding .55s var(--ease), border-radius .55s var(--ease), background .4s ease, border-color .4s ease, box-shadow .5s ease;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      min-width: 0;
+      min-height: 100px;
+      padding: 22px 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(252, 249, 243, .72);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: min-height .55s var(--ease), padding .55s var(--ease), border-radius .55s var(--ease), background .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease, transform .4s var(--ease);
+    }
+    .card::after {
+      position: absolute;
+      z-index: -1;
+      right: -46px;
+      bottom: -76px;
+      width: 170px;
+      height: 170px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      content: "";
+      opacity: .1;
+      transition: transform .6s var(--ease), opacity .4s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -30px rgba(36, 48, 40, .6); }
+    .card:hover::after { transform: scale(1.12); opacity: .16; }
+    .card:focus-visible, .fold-toggle:focus-visible { outline: 3px solid #ad844d; outline-offset: 4px; }
+    .card[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--cream);
+      box-shadow: 0 24px 44px -28px rgba(35, 52, 41, .75);
+    }
+    .card[data-wedding="indian"][aria-pressed="true"] {
+      border-color: #813b2b;
+      background: linear-gradient(135deg, #8a4030, #6c2f22);
+      box-shadow: 0 24px 44px -28px rgba(108, 47, 34, .75);
+    }
+    .body-copy { display: flex; flex: 1 1 auto; flex-direction: column; gap: 5px; min-width: 0; }
+    .title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(25px, 3vw, 33px); font-weight: 600; line-height: 1.05; white-space: nowrap; }
+    .sub { color: #778076; font-size: 10px; font-weight: 700; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; transition: color .3s ease; }
+    .card[aria-pressed="true"] .sub { color: rgba(251, 246, 236, .7); }
+    .arrow { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(251, 246, 236, .35); border-radius: 50%; opacity: 0; transform: translateX(-8px) scale(.85); transition: opacity .35s ease, transform .45s var(--ease); }
+    .arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .card[aria-pressed="true"] .arrow { opacity: 1; transform: none; }
+    .soon { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid rgba(36, 48, 40, .12); border-radius: 999px; color: #647066; font-size: 9px; font-weight: 700; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; transition: opacity .25s ease, transform .4s var(--ease); }
+    .soon::before { width: 6px; height: 6px; border-radius: 50%; background: #b88b4f; box-shadow: 0 0 0 3px rgba(184, 139, 79, .14); content: ""; }
+    .card[aria-pressed="true"] .soon { border-color: rgba(251, 246, 236, .26); background: rgba(251, 246, 236, .14); color: var(--cream); }
+    .card[aria-pressed="true"] .soon::before { background: #e5b35e; box-shadow: 0 0 0 3px rgba(229, 179, 94, .2); }
+    .fold-toggle { display: flex; align-items: center; gap: 7px; margin: 14px 2px 0 auto; padding: 8px 0 8px 12px; border: 0; background: transparent; color: #667168; font: inherit; font-size: 11px; cursor: pointer; }
+    .fold-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+    .switch.is-folded { grid-template-columns: 1fr 1fr; gap: 2px; width: fit-content; max-width: 100%; margin-inline: auto; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(252, 249, 243, .78); box-shadow: 0 12px 30px -25px rgba(36, 48, 40, .45); }
+    .is-folded .card { min-height: 40px; width: auto; padding: 6px 13px; border-color: transparent; border-radius: 999px; background: transparent; box-shadow: none; transform: none; }
+    .is-folded .card::after, .is-folded .sub, .is-folded .soon, .is-folded .arrow { display: none; }
+    .is-folded .title { font-family: "Manrope", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .015em; }
+    .is-folded .card[aria-pressed="true"] { border-color: transparent; background: var(--green); color: var(--cream); }
+    .is-folded .card[data-wedding="indian"][aria-pressed="true"] { background: #813b2b; }
+    .is-folded .fold-toggle { position: absolute; right: -39px; top: 50%; margin: 0; padding: 8px; transform: translateY(-50%); }
+    .is-folded .fold-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .is-folded .fold-toggle svg { transform: rotate(180deg); }
+    @media (max-width: 620px) {
+      body { padding: 24px 18px; }
+      .switch:not(.is-folded) { grid-template-columns: 1fr; gap: 10px; }
+      .card { min-height: 88px; padding: 18px; }
+      .title { font-size: 27px; }
+      .soon { padding: 7px 9px; font-size: 8px; }
+      .is-folded .card { padding-inline: 10px; }
+      .is-folded .title { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <p class="eyebrow">Choose your celebration</p>
+    <div class="switch" id="wedding-switch" role="group" aria-label="Choose a wedding">
+      <button class="card" type="button" data-wedding="german" aria-pressed="true">
+        <span class="body-copy"><span class="title">Deutsche Hochzeit</span><span class="sub">5. Juni 2027 · Pfronten &amp; Hohenschwangau</span></span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="card" type="button" data-wedding="indian" aria-pressed="false">
+        <span class="body-copy"><span class="title">Indische Hochzeit</span><span class="sub">27. Februar 2028 · Kalkutta</span></span>
+        <span class="soon">Bald verfügbar</span>
+      </button>
+      <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="wedding-switch"><span>Zusammenklappen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg></button>
+    </div>
+  </main>
+  <script>
+    const weddingSwitch = document.querySelector("#wedding-switch");
+    const foldToggle = weddingSwitch.querySelector(".fold-toggle");
+
+    foldToggle.addEventListener("click", () => {
+      const folded = weddingSwitch.classList.toggle("is-folded");
+      foldToggle.setAttribute("aria-expanded", String(!folded));
+      foldToggle.querySelector("span").textContent = folded ? "Ausklappen" : "Zusammenklappen";
+    });
+
+    weddingSwitch.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", () => {
+        weddingSwitch.querySelectorAll(".card").forEach((option) => {
+          option.setAttribute("aria-pressed", String(option === card));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

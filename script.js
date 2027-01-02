@@ -12,6 +12,10 @@ const LINKS = {
   hotelMueller: "https://maps.app.goo.gl/CuyCaUGrnRAGVauP7",
   alpenstuben: "https://maps.app.goo.gl/t2Z1gzpJwSgxDZij9",
   hotelSonne: "https://maps.app.goo.gl/JVtAvcQDRTLAvdKk9",
+  schlossblick: "https://www.google.com/maps/search/?api=1&query=Hotel+Garni+Schlossblick+Hohenschwangau",
+  schlossrestaurant: "https://www.google.com/maps/search/?api=1&query=Schlossrestaurant+Neuschwanstein+Hohenschwangau",
+  pensionAlbrecht: "https://www.google.com/maps/search/?api=1&query=Romantik-Pension+Albrecht+Hohenschwangau",
+  schlosskrone: "https://www.google.com/maps/search/?api=1&query=Hotel+Schlosskrone+F%C3%BCssen",
   giftSheet: "https://docs.google.com/spreadsheets/d/1MYBMXMgauBKYh07H0bYWSL78mVVImMq4N_xgnGe0tqE/edit?usp=sharing",
   db: "https://www.bahn.de",
 };
@@ -81,7 +85,7 @@ const I18N = {
       cta2: "Mehr entdecken",
       imageAlt: "Stiller Alpsee mit Schloss Hohenschwangau im Morgenlicht",
       imageCaption: "Hohenschwangau · Allgäu",
-      stamp: "Juni · Allgäu",
+      stamp: "Allgäu",
     },
     switch: {
       kicker: "Unsere Feiern",
@@ -97,7 +101,7 @@ const I18N = {
       plan: "Plan",
       arrival: "Anreise",
       stays: "Unterkunft",
-      gifts: "Wunschliste",
+      gifts: "Geschenke",
       rsvp: "Formular",
     },
     plan: {
@@ -132,11 +136,11 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Trauung",
-          subtitle: "Leonhardskirche",
+          subtitle: "Kirche St. Leonhard",
           body: `
-            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der Leonhardskirche. Sie liegt auf der anderen Straßenseite, schräg gegenüber der Auferstehungskirche – ihr müsst also nur kurz die Straße überqueren.</p>
+            <p>Um <strong>12 Uhr</strong> feiern wir unsere Trauung in der Kirche St. Leonhard. Sie ist nur einen 5-minütigen Spaziergang entfernt.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
-          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
+          <div class="map-caption">Kirche St. Leonhard · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -147,7 +151,7 @@ const I18N = {
             <p>Nach der Trauung fahren wir gemeinsam zum <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, wo wir den restlichen Tag mit euch verbringen.</p>
             <div class="note">
               ${ICONS.pin}
-              <div><strong>Parken am Ameron</strong>Die Parkgebühren am Ameron geben wir noch rechtzeitig bekannt.</div>
+              <div><strong>Parken am Ameron</strong>Direkt am Hotel ist leider kein Parken möglich. Da die Schlösser in unmittelbarer Nähe liegen, gibt es aber genügend Parkplätze. Mehr Informationen zu Parkplätzen und Gebühren findet ihr unter <a href="https://www.hohenschwangau.de/besucherinformation/parken-ortsplan" target="_blank" rel="noopener noreferrer">hohenschwangau.de</a>.</div>
             </div>
             ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
           <div class="map-caption">AMERON · Hohenschwangau</div>`,
@@ -167,7 +171,8 @@ const I18N = {
           title: "Schlossführungen – optional",
           subtitle: "Hohenschwangau oder Neuschwanstein",
           body: `
-            <p>Wer möchte, kann um <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen. Die Führungen finden nach Möglichkeit statt.</p>
+            <p>Wer möchte, kann um ungefähr <strong>16 Uhr</strong> an einer Schlossführung in Hohenschwangau oder Neuschwanstein teilnehmen.</p>
+            <p class="tour-warning">Da die Schlösserverwaltung die Öffnungszeiten und Preise für 2027 noch nicht festgelegt hat, können wir noch nicht garantieren, dass wir wirklich eine Tour machen können und wann diese beginnt.</p>
             <p>Eine entspannte Alternative: ein wunderschöner Spaziergang um den Alpsee, bei dem ihr die Schlösser aus der Ferne bewundern könnt.</p>
             ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
             ${mapEmbed("Neuschwanstein Schloss")}
@@ -216,7 +221,7 @@ const I18N = {
       kicker: "Unterkünfte",
       title: "Wo ihr schlafen könnt",
       intro:
-        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung. Sabine Kleinpass (+49 178 2763475) hat bereits Doppelzimmer in Hohenschwangau reserviert; für Familien sind größere Zimmer in Füssen reserviert. Bitte meldet euch bei ihr für die endgültige Buchung und weitere Informationen.",
+        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung. Sabine Kleinpass (<a href=\"https://wa.me/491782763475\">+49 178 2763475</a>) hat bereits Doppelzimmer in Hohenschwangau reserviert; für Familien sind größere Zimmer in Füssen reserviert. Bitte meldet euch bei ihr für die endgültige Buchung und weitere Informationen.",
       featured: {
         badge: "Unser Tipp",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
@@ -226,30 +231,65 @@ const I18N = {
            { price: "330 €", label: "pro Zimmer & Nacht, Einzelbelegung" },
            { price: "360 €", label: "pro Zimmer & Nacht, Doppelbelegung" },
          ],
+         rateNote: "(statt aktuell 444 € als günstigster, im Internet ermittelbarer Preis)",
          cta: "Auf Google Maps ansehen",
         link: LINKS.ameron,
       },
-      moreTitle: "Weitere Optionen in der Nähe",
+      moreTitle: "Unterkünfte in der Nähe",
       moreIntro:
-        "Wenn euch das zu teuer ist: Kein Problem, wir verstehen das. Durch die Nähe zu den Königsschlössern gibt es in der Umgebung jede Menge Hotels und Ferienwohnungen, die meist ein etwas niedrigeres Preisniveau haben. Ein richtiges Schnäppchen wird im Juni aber eher nicht drin sein: Unter 120 € pro Zimmer werdet ihr kaum kommen, vermutlich eher 150 € und mehr.",
+        "Wir wissen, dass das AMERON für viele von euch vielleicht etwas zu teuer ist. Keine Sorge, es gibt Alternativen:",
+      bookedTitle: "Von Sabine bereits gebucht",
+      bookedKicker: "Reserviert für euch",
+      bookedIntro: "Sabine – Simons Mama – hat bereits ein paar Unterkünfte in der Nähe gebucht, da diese in der Hochsaison schnell ausgebucht sind. Bitte meldet euch bei ihr, damit sie eure Namen für die Buchungen eintragen kann. Ihr erreicht sie am besten per WhatsApp unter <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>.",
+      bookedWarning: "Bitte beachtet, dass möglicherweise nicht genügend Zimmer für alle reserviert sind. Wenn ihr in der Nähe eine andere Unterkunft findet, nutzt oder bucht diese bitte. Vielen Dank!",
+      alternativesKicker: "Weitere Ideen",
+      alternativesIntro: "Weitere Hotels und Übernachtungsmöglichkeiten, die eventuell noch verfügbar sind:",
+      alternativesTitle: "Weitere mögliche Unterkünfte",
       options: [
         {
-          name: "Hotel Müller",
-          tag: "Fußläufig",
-          text: "So lächerlich nah dran, dass ihr gar nicht merken würdet, dass es überhaupt ein anderes Hotel ist. Achtung: Vom 5. auf den 6. Juni ist dort bereits eine andere Gruppe untergebracht – die Zimmerverfügbarkeit ist stark begrenzt, falls überhaupt noch etwas frei ist.",
-          link: LINKS.hotelMueller,
+          name: "Hotel Garni Schlossblick",
+          link: LINKS.schlossblick,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
           linkLabel: "Auf Google Maps ansehen",
+          booked: true,
         },
         {
-          name: "Hotel & Restaurant Alpenstuben",
-          tag: "Fußläufig",
-          text: "Auch nur ein kleines Stück weiter. Ein festes Zimmerkontingent können sie uns nicht zur Verfügung stellen – bitte bucht selbst über die Website des Hotels oder über Booking.com.",
+          name: "Hotel Alpenstuben",
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
           link: LINKS.alpenstuben,
           linkLabel: "Auf Google Maps ansehen",
         },
         {
+          name: "Schlossrestaurant Neuschwanstein",
+          link: LINKS.schlossrestaurant,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
+          name: "Romantik-Pension Albrecht",
+          link: LINKS.pensionAlbrecht,
+          tag: "Hohenschwangau",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
+          name: "Schlosskrone Füssen",
+          link: LINKS.schlosskrone,
+          tag: "Füssen",
+          text: "Von Sabine bereits gebucht. Bitte meldet euch bei ihr für Informationen zur Buchung.",
+          linkLabel: "Auf Google Maps ansehen",
+          booked: true,
+        },
+        {
           name: "Hotel Sonne",
-          tag: "Füssen · mit dem Auto",
+          tag: "Füssen",
           text: "Gute Wahl, wenn ihr am Abend noch ein Stück mit dem Auto fahren könnt. Auch in anderen Teilen von Schwangau und in der übrigen Umgebung gibt es viele gute Optionen.",
           link: LINKS.hotelSonne,
           linkLabel: "Auf Google Maps ansehen",
@@ -260,14 +300,14 @@ const I18N = {
           text: "Ein paar Ferienwohnungen gibt es ebenfalls in der Nähe. Für nur eine Nacht stehen sie vermutlich eher nicht zur Verfügung – aber vielleicht nutzt ihr die Gelegenheit für ein paar Tage Urlaub in der Umgebung?",
         },
         {
-          name: "Pfronten & Kempten",
-          tag: "Ca. 30–40 Autominuten",
-          text: "Pfronten ist Simons Heimatort (ca. 30 Autominuten entfernt), Kempten ist Shreetamas Wohnort (ca. 40 Autominuten entfernt). Wer dort günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
+          name: "Pfronten",
+          tag: "Ca. 30 Autominuten",
+          text: "Pfronten ist Simons Heimatort. Wer hier günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht.",
         },
         {
-          name: "Hotels in Kempten",
-          tag: "Mehr Optionen",
-          text: "Noch ein paar Unterkünfte zum Anschauen: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+          name: "Kempten",
+          tag: "Ca. 40 Autominuten",
+          text: "Kempten ist Shreetamas Wohnort. Wer hier günstig unterkommt und nicht selbst mit dem Auto unterwegs ist, kann vielleicht bei Freunden von uns mitfahren. Versprechen können wir das aber noch nicht. Noch ein paar Unterkünfte zum Anschauen: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
         },
       ],
       tipLabel: "Unser Rat",
@@ -280,8 +320,12 @@ const I18N = {
       title: "Eure Anwesenheit ist genug",
       intro:
         "Ihr bezahlt doch schon die Anreise und die nicht ganz billige Unterkunft und opfert uns eure wertvolle Zeit – da muss ein Geschenk wirklich nicht sein! Wir freuen uns schon sehr, dass ihr kommt. Und noch mehr, wenn ihr auch zur indischen Hochzeit kommen könnt.",
-      prefsTitle: "Wenn ihr trotzdem etwas schenken möchtet",
-       editButton: "Wunschliste bearbeiten",
+      giftPrompt: "...Wenn ihr unbedingt doch etwas schenken möchtet, findet ihr unten eine Liste mit Wünschen und Geschenkideen. Ihr könnt euch entweder ein Geschenk aus dieser Liste aussuchen       oder eure eigenen Ideen hinzufügen!",
+      simonPreferences:
+        "Auch wenn das vielleicht nicht der indischen Tradition entspricht, brauche ich keine Haushaltsgeräte (ich habe schon alle, die ich brauche, und beim in meinem Job unvermeidbaren nächsten Umzug passt der Stecker dann ohnehin nicht mehr) oder noch mehr Kleidung (füllt jetzt schon drei Kleiderschränke). Lieber so etwas wie ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes. Das Wichtigste an Geschenken ist mir sowieso der Überraschungseffekt, also gerne kreativ sein!",
+      indianGiftNote:
+        "Wer zur indischen Hochzeit kommt, hebt sich bitte sein Geschenk bis dahin auf. Als Teil des (dort ohnehin viel umfangreicheren) Programms gibt es dort nämlich eine einheitliche Geschenke-Übergabe-Zeremonie!",
+      editButton: "Liste bearbeiten",
       simonLabel: "Für Simon",
       simonText:
         "Auch wenn das vielleicht nicht der indischen Tradition entspricht: Ich brauche keine Haushaltsgeräte – ich habe schon alle, die ich brauche, und bei meinem berufsbedingten nächsten Umzug passt der Stecker dann ohnehin nicht mehr. Noch mehr Kleidung brauche ich auch nicht, meine drei Kleiderschränke sind jetzt schon voll. Viel lieber freue ich mich über <em>ein Erlebnis, einen Ausflug oder etwas Selbstgemachtes</em>. Und am wichtigsten ist mir sowieso der Überraschungseffekt – also gerne kreativ sein!",
@@ -343,12 +387,6 @@ const I18N = {
       constructionTitle: "Weitere Infos folgen",
       constructionText:
         "Programm, Unterkünfte und Anreise geben wir rechtzeitig bekannt. Schaut bald wieder vorbei – wir freuen uns sehr auf euch!",
-      constructionList: [
-        { label: "Datum & Ort", status: "Steht fest" },
-        { label: "Programm", status: "In Planung" },
-        { label: "Unterkünfte", status: "Folgt" },
-        { label: "Anreise", status: "Folgt" },
-      ],
       constructionFoot: "Bis dahin: Save the Date!",
     },
     footer: {
@@ -356,9 +394,9 @@ const I18N = {
       contactLabel: "Kontaktdaten",
       contact:
         "Bei jeglichen Fragen, Anmerkungen oder sonstigen Anliegen könnt ihr euch natürlich jederzeit an uns wenden, am besten per WhatsApp:\n\n" +
-        "Shreetama Mandal, +49 160 97523204\n" +
-        "Simon Kleinpaß, +49 162 7485432 (auch Signal)\n" +
-        "Sabine Kleinpaß (Simons Mama), +49 178 2763475",
+        'Shreetama Mandal, <a href="https://wa.me/4916097523204">+49 160 97523204</a><br>' +
+        'Simon Kleinpaß, <a href="https://wa.me/491627485432">+49 162 7485432</a> (auch Signal)<br>' +
+        'Sabine Kleinpaß (Simons Mama), <a href="https://wa.me/491782763475">+49 178 2763475</a>',
       note: "Mit Liebe vorbereitet",
       top: "Nach oben",
     },
@@ -390,7 +428,7 @@ const I18N = {
       cta2: "Explore more",
       imageAlt: "Quiet Lake Alpsee with Hohenschwangau Castle in the morning light",
       imageCaption: "Hohenschwangau · Allgäu",
-      stamp: "June · Allgäu",
+      stamp: "Allgäu",
     },
     switch: {
       kicker: "Our celebrations",
@@ -441,11 +479,11 @@ const I18N = {
           id: "ceremony",
           time: "12:00",
           title: "Wedding Ceremony",
-          subtitle: "Leonhardskirche",
+          subtitle: "St. Leonhard's Church",
           body: `
-            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at the Leonhardskirche. It is on the other side of the street, diagonally opposite the Auferstehungskirche – you only need to cross the road.</p>
+            <p>At <strong>12:00</strong> we will celebrate our wedding ceremony at St. Leonhard's Church. It is only a 5-minute walk away.</p>
             ${mapEmbed("Katholische Leonhardskirche Pfronten")}
-          <div class="map-caption">Leonhardskirche · Pfronten</div>`,
+          <div class="map-caption">St. Leonhard's Church · Pfronten</div>`,
         },
         {
           id: "transfer",
@@ -456,7 +494,7 @@ const I18N = {
             <p>After the ceremony, we will all drive to the <strong>AMERON Neuschwanstein Alpsee Resort &amp; Spa</strong> in Hohenschwangau, where we will spend the rest of the day with you.</p>
             <div class="note">
               ${ICONS.pin}
-              <div><strong>Parking at the AMERON</strong>We will let you know the parking fees at the AMERON in time.</div>
+              <div><strong>Parking at the AMERON</strong>Parking directly at the hotel will not be possible. However, there is plenty of parking nearby, as the castles are close by. More information on parking spaces and fees can be found at <a href="https://www.hohenschwangau.de/besucherinformation/parken-ortsplan" target="_blank" rel="noopener noreferrer">hohenschwangau.de</a>.</div>
             </div>
             ${mapEmbed("AMERON Neuschwanstein Alpsee Resort & Spa Hohenschwangau")}
           <div class="map-caption">AMERON · Hohenschwangau</div>`,
@@ -476,7 +514,8 @@ const I18N = {
           title: "Castle tours – optional",
           subtitle: "Hohenschwangau or Neuschwanstein",
           body: `
-            <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at <strong>16:00</strong>. The tours will take place where possible.</p>
+            <p>If you like, you can join a guided castle tour at Hohenschwangau or Neuschwanstein at roughly <strong>16:00</strong>.</p>
+            <p class="tour-warning">Since the castle administration has not yet set the opening hours and prices for 2027, we cannot yet guarantee that we will actually be able to go on a tour or when it will start.</p>
             <p>A relaxed alternative: a beautiful walk around the Alpsee, with views of the castles from afar.</p>
             ${mapEmbed("Hohenschwangau Schloss & Alpsee")}
             ${mapEmbed("Neuschwanstein Schloss")}
@@ -525,7 +564,7 @@ const I18N = {
       kicker: "Where to stay",
       title: "A place to rest",
       intro:
-         "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby. Sabine Kleinpass (+49 178 2763475) has already reserved double rooms in Hohenschwangau; for families, bigger rooms are reserved in Füssen. Please get in touch with her for final booking and further information.",
+         "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby. Sabine Kleinpass (<a href=\"https://wa.me/491782763475\">+49 178 2763475</a>) has already reserved double rooms in Hohenschwangau; for families, bigger rooms are reserved in Füssen. Please get in touch with her for final booking and further information.",
       featured: {
         badge: "Our tip",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
@@ -535,30 +574,65 @@ const I18N = {
            { price: "330 €", label: "per room & night, single occupancy" },
            { price: "360 €", label: "per room & night, double occupancy" },
          ],
+         rateNote: "(compared with the current lowest price we could find online: 444 €)",
          cta: "View on Google Maps",
         link: LINKS.ameron,
       },
-      moreTitle: "More options nearby",
+      moreTitle: "Places to stay nearby",
       moreIntro:
-        "If that is too expensive for you: no problem, we completely understand. Thanks to the nearby royal castles, there are plenty of hotels and holiday apartments in the area, most of them at somewhat lower prices. A real bargain is unlikely in June, though: you will hardly find anything under 120 € per room, more likely 150 € and more.",
+        "We realise that AMERON may be a bit too expensive for many of you. Don't worry, there are alternatives:",
+      bookedTitle: "Already booked by Sabine",
+      bookedKicker: "Reserved for you",
+      bookedIntro: "Sabine, Simon's mum, has already booked a few nearby places to stay, as they fill up quickly during the high season. Please contact her so she can add your names to the bookings. You can reach her on WhatsApp at <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>.",
+      bookedWarning: "Please note that we may not have enough rooms reserved for everyone. If you can find accommodation somewhere else nearby, please use or book it. Thank you!",
+      alternativesKicker: "More ideas",
+      alternativesTitle: "Other possible places to stay",
+      alternativesIntro: "Other hotels and accommodation options that may still be available:",
       options: [
         {
-          name: "Hotel Müller",
-          tag: "Walking distance",
-          text: "So ridiculously close that you would not even notice it is a different hotel! Please note: from 5 to 6 June, another group is already staying there – availability is very limited, if there are any rooms left at all.",
-          link: LINKS.hotelMueller,
+          name: "Hotel Garni Schlossblick",
+          link: LINKS.schlossblick,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
           linkLabel: "View on Google Maps",
+          booked: true,
         },
         {
-          name: "Hotel & Restaurant Alpenstuben",
-          tag: "Walking distance",
-          text: "Only a tiny bit further away, too. They cannot offer us a fixed room allocation – please book directly through the hotel's website or Booking.com.",
+          name: "Hotel Alpenstuben",
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
           link: LINKS.alpenstuben,
           linkLabel: "View on Google Maps",
         },
         {
+          name: "Schlossrestaurant Neuschwanstein",
+          link: LINKS.schlossrestaurant,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
+          name: "Romantik-Pension Albrecht",
+          link: LINKS.pensionAlbrecht,
+          tag: "Hohenschwangau",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
+          name: "Schlosskrone Füssen",
+          link: LINKS.schlosskrone,
+          tag: "Füssen",
+          text: "Already booked by Sabine. Please contact her for booking information.",
+          linkLabel: "View on Google Maps",
+          booked: true,
+        },
+        {
           name: "Hotel Sonne",
-          tag: "Füssen · by car",
+          tag: "Füssen",
           text: "A good choice if you are happy to drive a little in the evening. There are also many good options in other parts of Schwangau and the surrounding area.",
           link: LINKS.hotelSonne,
           linkLabel: "View on Google Maps",
@@ -569,14 +643,14 @@ const I18N = {
           text: "There are a few holiday apartments nearby as well. They are usually not available for just one night – but perhaps you would like to use the opportunity for a few days' holiday in the area?",
         },
         {
-          name: "Pfronten & Kempten",
-          tag: "About 30–40 minutes by car",
-          text: "Pfronten is Simon's hometown (about 30 minutes by car), and Kempten is where Shreetama lives (about 40 minutes by car). If you find a cheap place there and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
+          name: "Pfronten",
+          tag: "About 30 minutes by car",
+          text: "Pfronten is Simon's hometown. If you find an affordable place to stay here and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though.",
         },
         {
-          name: "Hotels in Kempten",
-          tag: "More options",
-          text: "A few more places to check: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
+          name: "Kempten",
+          tag: "About 40 minutes by car",
+          text: "Kempten is where Shreetama lives. If you find an affordable place to stay here and do not have a car, you may be able to get a lift with some of our friends. We cannot promise it yet, though. A few places to check: <a href=\"https://maps.app.goo.gl/CwfEb63zuSgYHXEFA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Allgäu ART Hotel</a>, <a href=\"https://maps.app.goo.gl/xJ9sFixkF1XHyGYi7?g_st=iw\" target=\"_blank\" rel=\"noopener\">JUFA Family Resort Kempten</a>, <a href=\"https://maps.app.goo.gl/BPodFPGN9qU8z3QSA?g_st=iw\" target=\"_blank\" rel=\"noopener\">Hotel Restaurant Waldhorn</a>, <a href=\"https://maps.app.goo.gl/dELHnTtvX1xhcjhB9?g_st=iw\" target=\"_blank\" rel=\"noopener\">B&B HOTEL Kempten</a>.",
         },
       ],
       tipLabel: "Our advice",
@@ -589,8 +663,13 @@ const I18N = {
       title: "Your presence is enough",
       intro:
         "You are already paying for your journey and the not exactly cheap accommodation, and you are giving us your valuable time – there really is no need for a gift! We are already so happy that you are coming. And even happier if you can come to the Indian wedding too.",
+      giftPrompt: "...If you really do want to give a gift, you will find a list of wishes and gift ideas below. You can either choose a gift from this list or add your own ideas!",
+      simonPreferences:
+        "Although it may not fit Indian tradition, I don't need household appliances (I already have everything I need, and at the next move required by my job, the plug won't fit anyway) or more clothes (my three wardrobes are already full). I'd much rather have an experience, an outing, or something handmade. The most important thing about gifts to me is the element of surprise, so feel free to be creative!",
+      indianGiftNote:
+        "If you are coming to the Indian wedding, please save your gift for then. As part of the (much more extensive) programme there, there will be a single, coordinated gift-giving ceremony!",
       prefsTitle: "If you would still like to give a gift",
-      editButton: "Edit wishlist",
+      editButton: "Edit list",
       simonLabel: "For Simon",
       simonText:
         "Even if this may not match Indian tradition: I do not need any kitchen appliances – I already have everything I need, and at my next work-related move the plugs will not fit anyway. I do not need any more clothes either; my three wardrobes are full already. I would much rather receive <em>an experience, a trip or something handmade</em>. And most importantly, I love the surprise – so feel free to be creative!",
@@ -652,12 +731,6 @@ const I18N = {
       constructionTitle: "More details to follow",
       constructionText:
         "We will announce the programme, accommodation and travel details in time. Check back soon – we are very much looking forward to seeing you!",
-      constructionList: [
-        { label: "Date & place", status: "Confirmed" },
-        { label: "Programme", status: "In planning" },
-        { label: "Accommodation", status: "To follow" },
-        { label: "Travel", status: "To follow" },
-      ],
       constructionFoot: "Until then: save the date!",
     },
     footer: {
@@ -665,9 +738,9 @@ const I18N = {
       contactLabel: "Contact details",
       contact:
         "For any questions, comments or other enquiries, please feel free to reach out to us at any time, preferably via WhatsApp:\n\n" +
-        "Shreetama Mandal, +49 160 97523204\n" +
-        "Simon Kleinpaß, +49 162 7485432 (also Signal)\n" +
-        "Sabine Kleinpaß (Simon's mum), +49 178 2763475",
+        'Shreetama Mandal, <a href="https://wa.me/4916097523204">+49 160 97523204</a><br>' +
+        'Simon Kleinpaß, <a href="https://wa.me/491627485432">+49 162 7485432</a> (also Signal)<br>' +
+        "Sabine Kleinpaß (Simon's mum), <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>",
       note: "Made with love",
       top: "Back to top",
     },
@@ -803,22 +876,24 @@ function renderStays(d) {
           <span class="rate-label">${rate.label}</span>
         </div>`
     )
-    .join("");
+    .join("") + (f.rateNote ? `<p class="rate-compare">${f.rateNote}</p>` : "");
 
-  const options = s.options
+  const renderOptions = (options) => options
     .map((option) => {
       const link = option.link
         ? `<a class="inline-link" href="${option.link}" ${externalAttrs()}>${option.linkLabel}${ICONS.external}${newTabLabel(d)}</a>`
         : "";
       return `
         <article class="stay-card">
-          <div class="stay-card-top"><span class="stay-tag">${option.tag}</span></div>
+          ${option.tag ? `<div class="stay-card-top"><span class="stay-tag">${option.tag}</span></div>` : ""}
           <h4 class="stay-name">${option.name}</h4>
           <p class="stay-text">${option.text}</p>
           ${link}
         </article>`;
     })
     .join("");
+  const bookedOptions = s.options.filter((option) => option.booked);
+  const alternativeOptions = s.options.filter((option) => !option.booked);
 
   return `
     <div class="tab-panel">
@@ -842,14 +917,23 @@ function renderStays(d) {
           <h3>${s.moreTitle}</h3>
           <p>${s.moreIntro}</p>
         </div>
-        <div class="stay-grid">${options}</div>
-        <div class="tip-card">
-          <span class="tip-icon">${ICONS.tip}</span>
-          <div>
-            <p class="card-label">${s.tipLabel}</p>
-            <p>${s.tip}</p>
+        <section class="stay-group stay-group-booked" aria-labelledby="stay-booked-heading">
+          <div class="stay-group-head">
+            <span class="stay-group-kicker">${s.bookedKicker}</span>
+            <h4 id="stay-booked-heading">${s.bookedTitle}</h4>
+            <p>${s.bookedIntro}</p>
+            <p class="stay-booked-warning">${s.bookedWarning}</p>
           </div>
-        </div>
+          <div class="stay-grid">${renderOptions(bookedOptions)}</div>
+        </section>
+        <section class="stay-group stay-group-alternatives" aria-labelledby="stay-alternatives-heading">
+          <div class="stay-group-head">
+            <span class="stay-group-kicker">${s.alternativesKicker}</span>
+            <h4 id="stay-alternatives-heading">${s.alternativesTitle}</h4>
+            <p>${s.alternativesIntro}</p>
+          </div>
+          <div class="stay-grid">${renderOptions(alternativeOptions)}</div>
+        </section>
         <p class="support-line">${s.support}</p>
       </section>
     </div>`;
@@ -861,14 +945,20 @@ function renderGifts(d) {
 
   return `
     <div class="tab-panel">
-      ${sectionHead(g.kicker, g.title, g.intro, "gift")}
+      <header class="section-head">
+        <span class="section-kicker"><span class="kicker-icon">${ICONS.gift}</span>${g.kicker}</span>
+        <h2>${g.title}</h2>
+      </header>
+      <p class="gift-intro">${g.intro}</p>
+      <p class="gift-intro">${g.giftPrompt}</p>
+      <p class="gift-indian-note">${g.indianGiftNote}</p>
+      <blockquote class="gift-preferences"><p><strong>${d === I18N.de ? "Simons Präferenzen:" : "Simon's preferences:"}</strong> ${g.simonPreferences}</p></blockquote>
 
       <section class="gift-table-section">
-        <p class="gift-table-sub">${g.tableSub}</p>
+        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>${g.editButton}${newTabLabel(d)}</a></p>
         <div class="sheet-embed">
           <iframe class="gift-sheet" src="${SHEET_EMBED}" title="Wishlist" loading="lazy"></iframe>
         </div>
-        <p class="sheet-link"><a href="${LINKS.giftSheet}" ${externalAttrs()}>${g.editButton}${newTabLabel(d)}</a></p>
       </section>
     </div>`;
 }
@@ -909,13 +999,6 @@ function renderIndian() {
     .map((fact) => `<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`)
     .join("");
 
-  const constructionList = i.constructionList
-    .map(
-      (item) =>
-        `<li><span>${item.label}</span><em>${item.status}</em></li>`
-    )
-    .join("");
-
   indianPanel.innerHTML = `
     <div class="indian-top">
       <div class="indian-copy">
@@ -938,7 +1021,6 @@ function renderIndian() {
         <span class="construction-badge">${i.constructionBadge}</span>
         <h3>${i.constructionTitle}</h3>
         <p>${i.constructionText}</p>
-        <ul class="construction-list">${constructionList}</ul>
         <p class="construction-foot">${i.constructionFoot}</p>
       </aside>
     </div>`;
@@ -993,20 +1075,26 @@ function updateWeddingUI() {
   if (heroImg) heroImg.src = state.wedding === "indian" ? "assets/hero-indian.jpg" : "assets/hero-german.jpg";
   const dateEl = document.querySelector(".hero-meta dd[data-i18n='hero.date']");
   const placeEl = document.querySelector(".hero-meta dd[data-i18n='hero.place']");
-  const stampDate = document.querySelector(".stamp-date");
+  const stampDay = document.querySelector(".stamp-day");
+  const stampMonth = document.querySelector(".stamp-month");
+  const stampYear = document.querySelector(".stamp-year");
   const stampLabel = document.querySelector(".stamp-label[data-i18n='hero.stamp']");
   const figCaption = document.querySelector("figcaption[data-i18n='hero.imageCaption']");
   if (state.wedding === "indian") {
     if (dateEl) dateEl.textContent = state.lang === "de" ? "27. Februar 2028" : "27 February 2028";
     if (placeEl) placeEl.textContent = "Kalkutta";
-    if (stampDate) stampDate.innerHTML = "27<span>·</span>02";
-    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Februar · Kalkutta" : "February · Kolkata";
+    if (stampDay) stampDay.textContent = "27";
+    if (stampMonth) stampMonth.textContent = "02";
+    if (stampYear) stampYear.textContent = "2028";
+    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Kalkutta" : "Kolkata";
     if (figCaption) figCaption.textContent = state.lang === "de" ? "Kalkutta · Indien" : "Kolkata · India";
   } else {
     if (dateEl) dateEl.textContent = state.lang === "de" ? "5. Juni 2027" : "5 June 2027";
     if (placeEl) placeEl.textContent = "Pfronten & Hohenschwangau";
-    if (stampDate) stampDate.innerHTML = "05<span>·</span>06";
-    if (stampLabel) stampLabel.textContent = state.lang === "de" ? "Juni · Allgäu" : "June · Allgäu";
+    if (stampDay) stampDay.textContent = "05";
+    if (stampMonth) stampMonth.textContent = "06";
+    if (stampYear) stampYear.textContent = "2027";
+    if (stampLabel) stampLabel.textContent = "Allgäu";
     if (figCaption) figCaption.textContent = "Hohenschwangau · Allgäu";
   }
 }
@@ -1162,11 +1250,17 @@ document.addEventListener("click", (event) => {
 });
 
 const header = document.querySelector(".site-header");
+const headerWeddingSwitch = document.querySelector(".wedding-switch-header");
+const mobileHeader = window.matchMedia("(max-width: 760px)");
 function onScroll() {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 8);
+  if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  if (headerWeddingSwitch) {
+    headerWeddingSwitch.classList.toggle("is-folded", mobileHeader.matches || window.scrollY > 8);
+  }
 }
 window.addEventListener("scroll", onScroll, { passive: true });
+mobileHeader.addEventListener("change", onScroll);
+onScroll();
 
 
 /* ---------- Hero background slideshow ---------- */
@@ -1201,4 +1295,25 @@ function initHeroSlideshow() {
 
 onScroll();
 initHeroSlideshow();
+
+// Allows links like index.html?lang=en&tab=rsvp to set the language and open a specific tab.
+const urlParams = new URLSearchParams(window.location.search);
+const requestedLang = urlParams.get("lang");
+if (requestedLang === "de" || requestedLang === "en") {
+  state.lang = requestedLang;
+}
+
+const requestedTab = urlParams.get("tab");
+const requestedTabBtn = requestedTab ? document.querySelector(`[data-tab="${requestedTab}"]`) : null;
+if (requestedTabBtn) {
+  state.tab = requestedTab;
+}
+
 renderAll();
+
+if (requestedTabBtn) {
+  requestedTabBtn.closest(".tabs").scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
