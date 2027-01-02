@@ -1201,4 +1201,25 @@ function initHeroSlideshow() {
 
 onScroll();
 initHeroSlideshow();
+
+// Allows links like index.html?lang=en&tab=rsvp to set the language and open a specific tab.
+const urlParams = new URLSearchParams(window.location.search);
+const requestedLang = urlParams.get("lang");
+if (requestedLang === "de" || requestedLang === "en") {
+  state.lang = requestedLang;
+}
+
+const requestedTab = urlParams.get("tab");
+const requestedTabBtn = requestedTab ? document.querySelector(`[data-tab="${requestedTab}"]`) : null;
+if (requestedTabBtn) {
+  state.tab = requestedTab;
+}
+
 renderAll();
+
+if (requestedTabBtn) {
+  requestedTabBtn.closest(".tabs").scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
