@@ -220,7 +220,7 @@ const I18N = {
       kicker: "Unterkünfte",
       title: "Wo ihr schlafen könnt",
       intro:
-        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung. Sabine Kleinpass (+49 178 2763475) hat bereits Doppelzimmer in Hohenschwangau reserviert; für Familien sind größere Zimmer in Füssen reserviert. Bitte meldet euch bei ihr für die endgültige Buchung und weitere Informationen.",
+        "Wir haben uns Gedanken gemacht, damit ihr gut unterkommt – vom Hotel direkt an unserem Feierort bis zu Alternativen in der Umgebung. Sabine Kleinpass (<a href=\"https://wa.me/491782763475\">+49 178 2763475</a>) hat bereits Doppelzimmer in Hohenschwangau reserviert; für Familien sind größere Zimmer in Füssen reserviert. Bitte meldet euch bei ihr für die endgültige Buchung und weitere Informationen.",
       featured: {
         badge: "Unser Tipp",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
@@ -239,7 +239,7 @@ const I18N = {
         "Wir wissen, dass das AMERON für viele von euch vielleicht etwas zu teuer ist. Keine Sorge, es gibt Alternativen:",
       bookedTitle: "Von Sabine bereits gebucht",
       bookedKicker: "Reserviert für euch",
-      bookedIntro: "Sabine – Simons Mama – hat bereits ein paar Unterkünfte in der Nähe gebucht, da diese in der Hochsaison schnell ausgebucht sind. Bitte meldet euch bei ihr, damit sie eure Namen für die Buchungen eintragen kann. Ihr erreicht sie am besten per WhatsApp unter +49 178 2763475.",
+      bookedIntro: "Sabine – Simons Mama – hat bereits ein paar Unterkünfte in der Nähe gebucht, da diese in der Hochsaison schnell ausgebucht sind. Bitte meldet euch bei ihr, damit sie eure Namen für die Buchungen eintragen kann. Ihr erreicht sie am besten per WhatsApp unter <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>.",
       bookedWarning: "Bitte beachtet, dass möglicherweise nicht genügend Zimmer für alle reserviert sind. Wenn ihr in der Nähe eine andere Unterkunft findet, nutzt oder bucht diese bitte. Vielen Dank!",
       alternativesKicker: "Weitere Ideen",
       alternativesIntro: "Weitere Hotels und Übernachtungsmöglichkeiten, die eventuell noch verfügbar sind:",
@@ -398,9 +398,9 @@ const I18N = {
       contactLabel: "Kontaktdaten",
       contact:
         "Bei jeglichen Fragen, Anmerkungen oder sonstigen Anliegen könnt ihr euch natürlich jederzeit an uns wenden, am besten per WhatsApp:\n\n" +
-        "Shreetama Mandal, +49 160 97523204\n" +
-        "Simon Kleinpaß, +49 162 7485432 (auch Signal)\n" +
-        "Sabine Kleinpaß (Simons Mama), +49 178 2763475",
+        'Shreetama Mandal, <a href="https://wa.me/4916097523204">+49 160 97523204</a><br>' +
+        'Simon Kleinpaß, <a href="https://wa.me/491627485432">+49 162 7485432</a> (auch Signal)<br>' +
+        'Sabine Kleinpaß (Simons Mama), <a href="https://wa.me/491782763475">+49 178 2763475</a>',
       note: "Mit Liebe vorbereitet",
       top: "Nach oben",
     },
@@ -567,7 +567,7 @@ const I18N = {
       kicker: "Where to stay",
       title: "A place to rest",
       intro:
-         "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby. Sabine Kleinpass (+49 178 2763475) has already reserved double rooms in Hohenschwangau; for families, bigger rooms are reserved in Füssen. Please get in touch with her for final booking and further information.",
+         "We have thought about where you can stay so that you are well looked after – from the hotel right at our celebration to alternatives nearby. Sabine Kleinpass (<a href=\"https://wa.me/491782763475\">+49 178 2763475</a>) has already reserved double rooms in Hohenschwangau; for families, bigger rooms are reserved in Füssen. Please get in touch with her for final booking and further information.",
       featured: {
         badge: "Our tip",
         name: "AMERON Neuschwanstein Alpsee Resort & Spa",
@@ -586,7 +586,7 @@ const I18N = {
         "We realise that AMERON may be a bit too expensive for many of you. Don't worry, there are alternatives:",
       bookedTitle: "Already booked by Sabine",
       bookedKicker: "Reserved for you",
-      bookedIntro: "Sabine, Simon's mum, has already booked a few nearby places to stay, as they fill up quickly during the high season. Please contact her so she can add your names to the bookings. You can reach her on WhatsApp at +49 178 2763475.",
+      bookedIntro: "Sabine, Simon's mum, has already booked a few nearby places to stay, as they fill up quickly during the high season. Please contact her so she can add your names to the bookings. You can reach her on WhatsApp at <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>.",
       bookedWarning: "Please note that we may not have enough rooms reserved for everyone. If you can find accommodation somewhere else nearby, please use or book it. Thank you!",
       alternativesKicker: "More ideas",
       alternativesTitle: "Other possible places to stay",
@@ -746,9 +746,9 @@ const I18N = {
       contactLabel: "Contact details",
       contact:
         "For any questions, comments or other enquiries, please feel free to reach out to us at any time, preferably via WhatsApp:\n\n" +
-        "Shreetama Mandal, +49 160 97523204\n" +
-        "Simon Kleinpaß, +49 162 7485432 (also Signal)\n" +
-        "Sabine Kleinpaß (Simon's mum), +49 178 2763475",
+        'Shreetama Mandal, <a href="https://wa.me/4916097523204">+49 160 97523204</a><br>' +
+        'Simon Kleinpaß, <a href="https://wa.me/491627485432">+49 162 7485432</a> (also Signal)<br>' +
+        "Sabine Kleinpaß (Simon's mum), <a href=\"https://wa.me/491782763475\">+49 178 2763475</a>",
       note: "Made with love",
       top: "Back to top",
     },
